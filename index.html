@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Islamic Library | डिजिटल इस्लामी कुतुब ख़ाना</title>
+    <title>Islamic Library | सीरत-ए-सय्यद अलबशर ﷺ</title>
     <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Nastaliq+Urdu:wght@400;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -11,6 +11,7 @@
             --primary-dark: #052214;
             --primary-light: #125c39;
             --gold: #d4af37;
+            --gold-bright: #e8c663;
             --gold-soft: #f8f1dc;
             --bg: #f4f6f5;
             --card: #ffffff;
@@ -27,7 +28,7 @@
             padding: 0;
             line-height: 1.7;
         }
-        /* Top Sticky Navigation Bar with Corner Logo & Corner Language Selector */
+        /* Top Sticky Navigation Bar */
         .navbar {
             background: linear-gradient(90deg, var(--primary-dark) 0%, var(--primary) 100%);
             color: #fff;
@@ -46,7 +47,6 @@
             align-items: center;
             gap: 12px;
         }
-        /* Corner Brand Logo + Islamic Library Name */
         .brand {
             display: flex;
             align-items: center;
@@ -70,7 +70,6 @@
             margin: 0;
             font-size: 1.25rem;
             font-weight: 700;
-            letter-spacing: 0.3px;
             color: #fff;
             line-height: 1.2;
         }
@@ -78,9 +77,7 @@
             font-size: 0.75rem;
             color: #f3d778;
             display: block;
-            letter-spacing: 0.4px;
         }
-        /* Right Corner Controls (Language Dropdown + Converter) */
         .corner-actions {
             display: flex;
             align-items: center;
@@ -97,10 +94,7 @@
             cursor: pointer;
             outline: none;
         }
-        .lang-select option {
-            background: var(--primary-dark);
-            color: #fff;
-        }
+        .lang-select option { background: var(--primary-dark); color: #fff; }
         .add-btn {
             background: var(--gold);
             color: var(--primary-dark);
@@ -111,7 +105,6 @@
             font-size: 0.84rem;
             cursor: pointer;
             white-space: nowrap;
-            transition: 0.2s;
         }
         .add-btn:hover { background: #e6c34d; }
 
@@ -119,29 +112,26 @@
         .hero {
             background: radial-gradient(circle at top right, #14633e 0%, var(--primary) 55%, var(--primary-dark) 100%);
             color: #fff;
-            padding: 32px 16px 36px;
+            padding: 28px 16px 32px;
             text-align: center;
             border-bottom: 1px solid var(--border);
         }
         .bismillah {
             font-family: 'Amiri', serif;
             font-size: 1.45rem;
-            color: #f3d778;
+            color: #f3d786;
             margin-bottom: 6px;
         }
         .hero p {
-            margin: 0 auto 18px;
+            margin: 0 auto 16px;
             max-width: 620px;
-            font-size: 0.96rem;
+            font-size: 0.95rem;
             opacity: 0.92;
         }
-        .search-wrap {
-            max-width: 540px;
-            margin: 0 auto;
-        }
+        .search-wrap { max-width: 540px; margin: 0 auto; }
         #search {
             width: 100%;
-            padding: 13px 22px;
+            padding: 12px 22px;
             border-radius: 50px;
             border: 2px solid rgba(212,175,55,0.4);
             outline: none;
@@ -150,12 +140,7 @@
         }
         #search:focus { border-color: var(--gold); }
 
-        /* Container & Breadcrumb */
-        .container {
-            max-width: 1000px;
-            margin: 24px auto 60px;
-            padding: 0 16px;
-        }
+        .container { max-width: 1000px; margin: 24px auto 60px; padding: 0 16px; }
         .breadcrumb {
             background: var(--card);
             padding: 12px 18px;
@@ -167,7 +152,6 @@
             flex-wrap: wrap;
             gap: 8px;
             align-items: center;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.03);
         }
         .breadcrumb span { cursor: pointer; color: var(--primary); font-weight: 600; }
         .breadcrumb span:hover { text-decoration: underline; }
@@ -175,52 +159,152 @@
         /* Books Grid */
         .grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
-            gap: 22px;
+            grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+            gap: 24px;
+            align-items: start;
         }
         .book-card {
             background: var(--card);
-            border-radius: 14px;
-            padding: 24px;
+            border-radius: 16px;
+            overflow: hidden;
             border: 1px solid var(--border);
-            border-top: 5px solid var(--primary);
-            box-shadow: 0 6px 18px rgba(0,0,0,0.05);
+            box-shadow: 0 10px 26px rgba(0,0,0,0.08);
             cursor: pointer;
             transition: all 0.25s ease;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
         }
         .book-card:hover {
-            transform: translateY(-5px);
-            border-top-color: var(--gold);
-            box-shadow: 0 14px 28px rgba(9,59,36,0.12);
+            transform: translateY(-6px);
+            box-shadow: 0 16px 34px rgba(9,59,36,0.16);
+        }
+
+        /* =========================================================
+           EXACT REPLICA OF USER'S ROYAL BLACK & GOLD FRONT COVER
+           ========================================================= */
+        .seerat-cover {
+            background: radial-gradient(circle at center, #262626 0%, #161616 70%, #0e0e0e 100%);
+            color: #ffffff;
+            padding: 16px;
+            position: relative;
+            text-align: center;
+            font-family: 'Noto Sans Devanagari', sans-serif;
+            border-bottom: 3px solid var(--gold);
+        }
+        .cover-outer-border {
+            border: 2px solid var(--gold-bright);
+            padding: 6px;
+            position: relative;
+        }
+        .cover-inner-border {
+            border: 1px solid rgba(232, 198, 99, 0.75);
+            padding: 26px 18px 28px;
+            position: relative;
+        }
+        .cover-top-tag {
+            position: absolute;
+            top: -14px;
+            right: 12px;
+            background: #181818;
+            color: var(--gold-bright);
+            font-weight: 700;
+            font-size: 1.05rem;
+            padding: 0 10px;
+            letter-spacing: 0.5px;
+        }
+        .cover-medallion {
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #f3d98b 0%, #c89d34 65%, #8f6b18 100%);
+            border: 2px solid #fff2c2;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: absolute;
+            top: -22px;
+            left: -14px;
+            color: #2b1d04;
+            font-family: 'Amiri', serif;
+            font-weight: 700;
+            font-size: 0.92rem;
+            line-height: 1.1;
+        }
+        .cover-title {
+            color: var(--gold-bright);
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin: 14px 0 22px;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.6);
+            letter-spacing: 0.4px;
+        }
+        .cover-label {
+            color: var(--gold-bright);
+            font-size: 1.05rem;
+            font-weight: 700;
+            margin: 14px 0 6px;
+        }
+        .cover-person {
+            color: #f3f3f3;
+            font-size: 0.96rem;
+            font-weight: 500;
+            line-height: 1.55;
+            margin: 0 auto;
+        }
+        .cover-date {
+            color: #d6d6d6;
+            font-size: 0.84rem;
+            margin-top: 2px;
+        }
+        .cover-corner-ornament {
+            color: var(--gold-bright);
+            font-size: 0.85rem;
+            opacity: 0.85;
+            margin-top: 14px;
+            letter-spacing: 4px;
+        }
+
+        .card-footer-info {
+            padding: 16px 20px;
+            background: #fff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
         }
         .badge {
             display: inline-block;
             background: var(--gold-soft);
             color: #7c5d0b;
-            font-size: 0.78rem;
+            font-size: 0.8rem;
             font-weight: 700;
-            padding: 4px 10px;
+            padding: 4px 11px;
             border-radius: 6px;
-            margin-bottom: 10px;
-            width: fit-content;
         }
-        .book-card h3 { margin: 0 0 8px; color: var(--primary); font-size: 1.25rem; }
-        .book-card p { margin: 0 0 14px; font-size: 0.92rem; color: var(--muted); }
 
-        /* Option Box */
+        /* Standard Card for other books */
+        .std-card-body {
+            padding: 24px;
+            border-top: 5px solid var(--primary);
+        }
+        .std-card-body h3 { margin: 8px 0; color: var(--primary); font-size: 1.25rem; }
+        .std-card-body p { margin: 0 0 12px; font-size: 0.92rem; color: var(--muted); }
+
+        /* Option Box (When Book Clicked: Shows Front Cover + Read & Download) */
         .option-box {
             background: var(--card);
-            padding: 38px 24px;
+            padding: 32px 20px;
             border-radius: 16px;
             text-align: center;
             border: 1px solid var(--border);
             box-shadow: 0 8px 24px rgba(0,0,0,0.06);
         }
-        .option-box h2 { color: var(--primary); margin: 0 0 10px; font-size: 1.75rem; }
-        .action-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-top: 26px; }
+        .option-cover-wrap {
+            max-width: 340px;
+            margin: 0 auto 22px;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 12px 28px rgba(0,0,0,0.22);
+        }
+        .action-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-top: 22px; }
         .btn {
             padding: 14px 28px;
             border-radius: 10px;
@@ -354,17 +438,17 @@
             .logo-badge { width: 38px; height: 38px; }
             .add-btn { padding: 7px 10px; font-size: 0.78rem; }
             .lang-select { padding: 6px 8px; font-size: 0.8rem; }
+            .cover-title { font-size: 1.48rem; }
         }
     </style>
 </head>
 <body>
 
-<!-- Top Navigation: Left Corner Islamic Book Logo & Name | Right Corner Language & Converter -->
+<!-- Top Navigation: Left Corner Islamic Book Logo & Name | Right Corner Language & Add Book -->
 <nav class="navbar">
     <div class="nav-inner">
         <div class="brand" onclick="go('home')">
             <div class="logo-badge" title="Islamic Library">
-                <!-- Custom Islamic Open Book & Crescent SVG Logo -->
                 <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#052214" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z" fill="#052214" fill-opacity="0.12"/>
                     <path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z" fill="#052214" fill-opacity="0.12"/>
@@ -479,26 +563,51 @@ const uiText = {
     }
 };
 
+// Custom Front Cover HTML matching user's uploaded image
+function getSeeratCoverHTML() {
+    return `
+        <div class="seerat-cover">
+            <div class="cover-outer-border">
+                <div class="cover-inner-border">
+                    <div class="cover-medallion">سيد<br>البشر</div>
+                    <div class="cover-top-tag">सीरत</div>
+                    <div class="cover-title">सीरत-ए-सय्यद अलबशर</div>
+                    <div class="cover-label">लिखने वाले</div>
+                    <p class="cover-person">
+                        अल्लामा इमाम मुहिब्बुद्दीन अहमद बिन<br>
+                        अबदुल्लाह हुसैनी तबरी मक्की शामी
+                    </p>
+                    <div class="cover-date">( इंतिकाल 694 हिजरी )</div>
+                    <div class="cover-label" style="margin-top:18px;">तरजुमा करने वाले</div>
+                    <p class="cover-person">मुहम्मद सरफराज बिन कामिल करीम भागलपुरी</p>
+                    <div class="cover-corner-ornament">❖ ─── ❖ ─── ❖</div>
+                </div>
+            </div>
+        </div>
+    `;
+}
+
 const defaultBooks = [
   {
     "id": "seerat-syed-ul-bashar",
+    "hasCustomCover": true,
     "title": {
-      "hi": "सीरत-ए-सैयद-उल-बशर ﷺ",
+      "hi": "सीरत-ए-सय्यद अलबशर ﷺ",
       "ur": "سیرتِ سید البشر ﷺ",
-      "en": "Seerat-e-Syed-ul-Bashar ﷺ",
+      "en": "Seerat-e-Syed Al-Bashar ﷺ",
       "ar": "سيرة سيد البشر ﷺ"
     },
     "author": {
-      "hi": "Islamic Library",
-      "ur": "اسلامی لائبریری",
-      "en": "Islamic Library",
-      "ar": "المكتبة الإسلامية"
+      "hi": "अल्लामा इमाम मुहिब्बुद्दीन अहमद बिन अबदुल्लाह हुसैनी तबरी मक्की शामी (इंतिकाल 694 हिजरी) | तरजुमा: मुहम्मद सरफराज बिन कामिल करीम भागलपुरी",
+      "ur": "علامہ امام محب الدین احمد بن عبداللہ حسینی طبری مکی شامی (متوفی 694ھ) | مترجم: محمد سرفراز بن کامل کریم بھاگلپوری",
+      "en": "Allama Imam Muhibb-ud-Din Ahmad bin Abdullah Husayni Tabari Makki Shami (d. 694 AH) | Translated by: Muhammad Sarfaraz bin Kamil Karim Bhagalpuri",
+      "ar": "العلامة الإمام محب الدين أحمد بن عبد الله الحسيني الطبري المكي الشامي (ت ٦٩٤ هـ)"
     },
     "desc": {
-      "hi": "नबी-ए-अकरम ﷺ की मुबारक ज़िंदगी, नसब, विलादत, अख़लाक़, मोजिज़ात और अहले-बैत का फ़स्ल-दर-फ़स्ल जामे बयान।",
-      "ur": "نبی اکرم ﷺ کی مبارک زندگی، نسب، ولادت، اخلاق، معجزات اور اہل بیت کا فصل در فصل جامع بیان۔",
-      "en": "Comprehensive chapter-wise account of the blessed life, lineage, birth, character, miracles, and family of Prophet Muhammad ﷺ.",
-      "ar": "بيان جامع ومفصل لحياة النبي الأكرم ﷺ ونسبه ومولده وأخلاقه ومعجزاته وأهل بيته."
+      "hi": "24 फ़स्लों पर मुश्तमिल नबी-ए-अकरम ﷺ की मुबारक ज़िंदगी, नसब, विलादत, अख़लाक़, मोजिज़ात और अहले-बैत का जामे बयान।",
+      "ur": "24 فصلوں پر مشتمل نبی اکرم ﷺ کی مبارک زندگی، نسب، ولادت، اخلاق، معجزات اور اہل بیت کا جامع بیان۔",
+      "en": "24-chapter comprehensive account of the blessed life, lineage, birth, character, miracles, and family of Prophet Muhammad ﷺ.",
+      "ar": "بيان جامع في ٢٤ فصلاً لحياة النبي الأكرم ﷺ ونسبه ومولده وأخلاقه ومعجزاته وأهل بيته."
     },
     "pdf": "#",
     "faslein": [
@@ -640,7 +749,7 @@ const defaultBooks = [
         "topics": [
           {
             "title": {
-              "hi": "फ़स्ल 4 — खाली स्थान (Add Book बटन से भरें)",
+              "hi": "फ़स्ल 4 — खाली स्थान (+ Add Book से भरें)",
               "ur": "فصل 4 — خالی جگہ",
               "en": "Chapter 4 — Placeholder",
               "ar": "الفصل الرابع — مكان مخصص"
@@ -977,14 +1086,14 @@ for (let ch = 12; ch <= 24; ch++) {
     });
 }
 
-let books = JSON.parse(localStorage.getItem('islamic_library_books_v1')) || defaultBooks;
+let books = JSON.parse(localStorage.getItem('islamic_library_books_v2')) || defaultBooks;
 let lang = 'hi';
 let fontSize = 1.12;
 let st = { v: 'home', b: null, f: null, t: null };
 let convMode = 'addTopic';
 
 function saveBooksToStorage() {
-    localStorage.setItem('islamic_library_books_v1', JSON.stringify(books));
+    localStorage.setItem('islamic_library_books_v2', JSON.stringify(books));
 }
 
 function setLang(l) {
@@ -1029,6 +1138,7 @@ function render() {
     }
     nav.innerHTML = n;
 
+    // 1. HOME: Shows Front Cover of the 24-Fasl Book
     if (st.v === 'home') {
         const cards = books.map((b, i) => {
             const match = !q ||
@@ -1037,27 +1147,41 @@ function render() {
                 b.title.en.toLowerCase().includes(q) ||
                 b.title.ar.toLowerCase().includes(q);
             if (!match) return '';
+
+            if (b.hasCustomCover) {
+                return `
+                    <div class="book-card" onclick="go('opt', ${i})">
+                        ${getSeeratCoverHTML()}
+                        <div class="card-footer-info ${rtlClass}">
+                            <span class="badge">📚 ${b.faslein.length} ${ui.fasleinCount}</span>
+                            <strong style="color:var(--primary); font-size:0.95rem;">${ui.open}</strong>
+                        </div>
+                    </div>
+                `;
+            }
+
             return `
                 <div class="book-card ${rtlClass}" onclick="go('opt', ${i})">
-                    <div>
+                    <div class="std-card-body">
                         <span class="badge">📚 ${b.faslein.length} ${ui.fasleinCount}</span>
                         <h3>${b.title[lang]}</h3>
                         <p><b>${ui.author}:</b> ${b.author[lang]}</p>
                         <p>${b.desc[lang]}</p>
+                        <strong style="color:var(--primary); font-size:0.92rem;">${ui.open}</strong>
                     </div>
-                    <strong style="color:var(--primary); font-size:0.92rem;">${ui.open}</strong>
                 </div>
             `;
         }).join('');
         app.innerHTML = `<div class="grid">${cards}</div>`;
     }
+
+    // 2. BOOK CLICKED: Shows Front Cover + Read & Download Options
     else if (st.v === 'opt') {
         const b = books[st.b];
         app.innerHTML = `
             <div class="option-box ${rtlClass}">
+                ${b.hasCustomCover ? `<div class="option-cover-wrap">${getSeeratCoverHTML()}</div>` : `<h2>${b.title[lang]}</h2>`}
                 <span class="badge">📚 ${b.faslein.length} ${ui.fasleinCount}</span>
-                <h2>${b.title[lang]}</h2>
-                <p><b>${ui.author}:</b> ${b.author[lang]}</p>
                 <p style="max-width:650px; margin:12px auto; color:var(--muted);">${b.desc[lang]}</p>
                 <div class="action-btns">
                     <button class="btn btn-read" onclick="go('fasl', ${st.b})">${ui.readBtn}</button>
@@ -1066,6 +1190,8 @@ function render() {
             </div>
         `;
     }
+
+    // 3. FASLEIN LIST
     else if (st.v === 'fasl') {
         const b = books[st.b];
         const rows = b.faslein.map((f, i) => {
@@ -1079,6 +1205,8 @@ function render() {
         }).join('');
         app.innerHTML = `<h2 class="section-head ${rtlClass}">${b.title[lang]} — ${ui.faslHead}</h2>${rows}`;
     }
+
+    // 4. TOPICS LIST
     else if (st.v === 'top') {
         const f = books[st.b].faslein[st.f];
         const rows = f.topics.map((t, i) => `
@@ -1089,6 +1217,8 @@ function render() {
         `).join('');
         app.innerHTML = `<h2 class="section-head ${rtlClass}">${f.name[lang]} — ${ui.topicHead}</h2>${rows}`;
     }
+
+    // 5. READER VIEW
     else if (st.v === 'read') {
         const f = books[st.b].faslein[st.f];
         const t = f.topics[st.t];
@@ -1112,6 +1242,8 @@ function render() {
             </div>
         `;
     }
+
+    // 6. CONVERTER
     else if (st.v === 'converter') {
         renderConverter(app);
     }
@@ -1175,8 +1307,8 @@ function renderConverter(app) {
                 <select id="conv-book-select">${bookOptions}</select>
             </div>
             <div class="form-group">
-                <label>Nayi Fasl ka Naam (Jaise: फ़स्ल (12): ग़ज़वा-ए-बद्र):</label>
-                <input type="text" id="f-name" placeholder="फ़स्ल (12): ...">
+                <label>Nayi Fasl ka Naam:</label>
+                <input type="text" id="f-name" placeholder="फ़स्ल (25): ...">
             </div>
             <div class="form-group">
                 <label>Pehle Mauzu ka Unwan:</label>
@@ -1203,7 +1335,7 @@ function renderConverter(app) {
                 <input type="text" id="b-desc" placeholder="Kitab ke bare mein 1 line likhein...">
             </div>
             <div class="form-group">
-                <label>PDF Download Link (Agar GitHub par PDF upload ki hai to uska naam likhein, jaise: riyaz.pdf):</label>
+                <label>PDF Download Link:</label>
                 <input type="text" id="b-pdf" value="#">
             </div>
             <div class="form-group">
@@ -1296,6 +1428,7 @@ function saveNewBook() {
 
     books.push({
         id: "book-" + Date.now(),
+        hasCustomCover: false,
         title: { hi: title, ur: title, en: title, ar: title },
         author: { hi: author, ur: author, en: author, ar: author },
         desc: { hi: desc, ur: desc, en: desc, ar: desc },
@@ -1373,7 +1506,7 @@ function downloadUpdatedHTML() {
 
 function resetLibrary() {
     if (confirm("Kya aap local browser changes reset karna chahte hain?")) {
-        localStorage.removeItem('islamic_library_books_v1');
+        localStorage.removeItem('islamic_library_books_v2');
         location.reload();
     }
 }
