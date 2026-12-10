@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maktaba-e-Ilm | Islami Kutub Khana</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root { --p: #0b462a; --s: #157347; --g: #c59b27; --bg: #f4f6f5; }
+        * { box-sizing: border-box; }
+        body { font-family: 'Poppins', sans-serif; background: var(--bg); color: #222; margin: 0; }
+        header { background: linear-gradient(135deg, var(--p), #052616); color: #fff; padding: 28px 15px; text-align: center; border-bottom: 4px solid var(--g); }
+        header h1 { margin: 0; font-size: 1.9rem; }
+        header p { margin: 5px 0 15px; opacity: 0.9; font-size: 0.9rem; }
+        #search { width: 100%; max-width: 450px; padding: 10px 15px; border-radius: 25px; border: none; outline: none; font-size: 0.95rem; }
+        .wrap { max-width: 880px; margin: 20px auto; padding: 0 15px; }
+        .nav { background: #fff; padding: 10px 15px; border-radius: 8px; margin-bottom: 18px; font-size: 0.88rem; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+        .nav span { cursor: pointer; color: var(--p); font-weight: 600; }
+        .nav span:hover { text-decoration: underline; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 18px; }
+        .card { background: #fff; padding: 20px; border-radius: 12px; border-top: 4px solid var(--p); box-shadow: 0 4px 10px rgba(0,0,0,0.06); cursor: pointer; transition: 0.2s; }
+        .card:hover { transform: translateY(-4px); border-top-color: var(--g); }
+        .card h3 { margin: 0 0 6px; color: var(--p); }
+        .card p { margin: 0 0 12px; font-size: 0.88rem; color: #555; }
+        .btns { display: flex; gap: 12px; justify-content: center; margin-top: 22px; flex-wrap: wrap; }
+        .btn { padding: 12px 24px; border-radius: 8px; font-weight: 600; cursor: pointer; text-decoration: none; border: none; font-size: 0.95rem; }
+        .read { background: var(--p); color: #fff; }
+        .read:hover { background: var(--s); }
+        .dl { background: #e9ecef; color: #222; border: 1px solid #ccc; }
+        .dl:hover { background: #dde0e3; }
+        .row { background: #fff; padding: 15px 18px; margin-bottom: 10px; border-radius: 8px; border-left: 4px solid var(--g); display: flex; justify-content: space-between; align-items: center; cursor: pointer; font-weight: 600; box-shadow: 0 2px 5px rgba(0,0,0,0.04); }
+        .row:hover { background: #eef7f2; }
+        .box { background: #fff; padding: 28px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.06); line-height: 1.9; }
+        .box h2 { color: var(--p); margin-top: 0; border-bottom: 2px solid #eee; padding-bottom: 10px; }
+        .urdu { font-family: 'Noto Nastaliq Urdu', serif; direction: rtl; text-align: right; line-height: 2.5; font-size: 1.25rem; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Maktaba-e-Ilm</h1>
+    <p>Islami Kutub ka Digital Khazana — Fasl-dar-Fasl Mutala</p>
+    <input type="text" id="search" placeholder="Kitab ka naam talash karein..." onkeyup="render()">
+</header>
+
+<div class="wrap">
+    <div id="nav" class="nav"></div>
+    <div id="app"></div>
+</div>
+
+<script>
+// =========================================================================
+// YAHAN APNI KITABEIN ADD KAREIN (JITNI CHAHEIN UTNI KITABEIN JOD SAKTE HAIN)
+// =========================================================================
+const books = [
+    {
+        title: "Kitab-ul-Ilm",
+        author: "Maulana Abul Kalam",
+        desc: "Ilm ki fazilat aur talib-e-ilm ke zaroori adab.",
+        pdf: "kitab-ul-ilm.pdf", // Apni PDF file ka naam ya link yahan likhein
+        faslein: [
+            {
+                name: "Fasl 1: Ilm ki Fazilat",
+                topics: [
+                    { title: "Mauzu 1: Quran mein Ilm ka Maqam", urdu: false, text: "Quran-e-Majeed ki sabse pehli wahi 'Iqra' se shuru hui..." },
+                    { title: "Mauzu 2: Ahadith ki Roshni mein", urdu: false, text: "Rasoolullah ﷺ ne farmaya: Ilm hasil karna har Musalman par farz hai..." }
+                ]
+            },
+            {
+                name: "Fasl 2: Ustad ke Adab",
+                topics: [
+                    { title: "Mauzu 1: Ustad ka Ehtram", urdu: false, text: "Bina adab ke haqeeqi ilm hasil nahi ho sakta..." }
+                ]
+            }
+        ]
+    },
+    {
+        title: "سیرت النبی ﷺ (Urdu Script)",
+        author: "علامہ شبلی نعمانی",
+        desc: "نبی کریم ﷺ کی مبارک زندگی کے حالات۔",
+        pdf: "#",
+        faslein: [
+            {
+                name: "فصل اول: ولادت باسعادت",
+                topics: [
+                    { title: "موضوع 1: مکہ مکرمہ کے حالات", urdu: true, text: "عرب کی سرزمین پر جہالت کے اندھیرے چھائے ہوئے تھے، ایسے وقت میں آفتابِ رسالت طلوع ہوا۔" }
+                ]
+            }
+        ]
+    }
+];
+// =========================================================================
+
+let st = { v: 'home', b: null, f: null, t: null };
+
+function render() {
+    const app = document.getElementById('app'), nav = document.getElementById('nav');
+    const q = document.getElementById('search').value.toLowerCase();
+    
+    let n = `<span onclick="go('home')">🏠 Tamam Kitabein</span>`;
+    if (st.b !== null) n += ` &rsaquo; <span onclick="go('opt', ${st.b})">${books[st.b].title}</span>`;
+    if (st.f !== null) n += ` &rsaquo; <span onclick="go('fasl', ${st.b})">Faslein</span> &rsaquo; <span onclick="go('top', ${st.b}, ${st.f})">${books[st.b].faslein[st.f].name}</span>`;
+    nav.innerHTML = n;
+
+    if (st.v === 'home') {
+        app.innerHTML = `<div class="grid">` + books.map((b, i) => 
+            b.title.toLowerCase().includes(q) || b.author.toLowerCase().includes(q) ?
+            `<div class="card" onclick="go('opt', ${i})"><h3>${b.title}</h3><p><b>Musannif:</b> ${b.author}</p><p>${b.desc}</p><small style="color:var(--s);font-weight:600">Kholein &rarr;</small></div>` : ''
+        ).join('') + `</div>`;
+    } 
+    else if (st.v === 'opt') {
+        const b = books[st.b];
+        app.innerHTML = `<div class="box" style="text-align:center"><h2>${b.title}</h2><p><b>Musannif:</b> ${b.author}</p><p>${b.desc}</p>
+        <div class="btns"><button class="btn read" onclick="go('fasl', ${st.b})">📖 Read (Online Padhein)</button><a class="btn dl" href="${b.pdf}" target="_blank" download>⬇️ Download PDF</a></div></div>`;
+    } 
+    else if (st.v === 'fasl') {
+        const b = books[st.b];
+        app.innerHTML = `<h2 style="color:var(--p)">${b.title} — Faslein</h2>` + b.faslein.map((f, i) => 
+            `<div class="row" onclick="go('top', ${st.b}, ${i})"><span>${f.name}</span><span>&rsaquo;</span></div>`
+        ).join('');
+    } 
+    else if (st.v === 'top') {
+        const f = books[st.b].faslein[st.f];
+        app.innerHTML = `<h2 style="color:var(--p)">${f.name} — Mauzuat</h2>` + f.topics.map((t, i) => 
+            `<div class="row" onclick="go('read', ${st.b}, ${st.f}, ${i})"><span>${t.title}</span><span>Padhein &rsaquo;</span></div>`
+        ).join('');
+    } 
+    else if (st.v === 'read') {
+        const t = books[st.b].faslein[st.f].topics[st.t];
+        app.innerHTML = `<div class="box ${t.urdu ? 'urdu' : ''}"><h2>${t.title}</h2><div>${t.text.replace(/\n/g, '<br>')}</div></div>`;
+    }
+}
+
+function go(v, b = null, f = null, t = null) { st = { v, b, f, t }; render(); window.scrollTo(0,0); }
+render();
+</script>
+</body>
+</html>
