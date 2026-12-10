@@ -3,171 +3,889 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Maktaba-e-Seerat | Islami Kutub Khana</title>
-    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Nastaliq+Urdu:wght@400;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <title>मकतबा-ए-सीरत | डिजिटल इस्लामी कुतुब ख़ाना</title>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Nastaliq+Urdu:wght@400;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
-        :root { --p: #0b462a; --s: #157347; --g: #c59b27; --bg: #f4f6f5; }
+        :root {
+            --primary: #0a4228;
+            --primary-light: #13613d;
+            --gold: #c69c32;
+            --gold-light: #f7efd8;
+            --bg: #f3f6f4;
+            --card: #ffffff;
+            --text: #1c2420;
+            --muted: #5b6962;
+            --border: #dfe6e2;
+        }
         * { box-sizing: border-box; }
-        body { font-family: 'Poppins', 'Noto Sans Devanagari', sans-serif; background: var(--bg); color: #222; margin: 0; }
-        header { background: linear-gradient(135deg, var(--p), #052616); color: #fff; padding: 25px 15px; text-align: center; border-bottom: 4px solid var(--g); }
-        header h1 { margin: 0; font-size: 1.9rem; }
-        header p { margin: 5px 0 15px; opacity: 0.9; font-size: 0.95rem; }
-        
-        /* Language Bar */
-        .lang-bar { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-bottom: 15px; }
-        .lang-btn { background: rgba(255,255,255,0.15); color: #fff; border: 1px solid rgba(255,255,255,0.4); padding: 7px 16px; border-radius: 20px; cursor: pointer; font-weight: 600; font-size: 0.9rem; transition: 0.2s; }
-        .lang-btn.active { background: var(--g); color: #052616; border-color: var(--g); }
-        
-        #search { width: 100%; max-width: 450px; padding: 10px 16px; border-radius: 25px; border: none; outline: none; font-size: 0.95rem; }
-        .wrap { max-width: 900px; margin: 20px auto; padding: 0 15px; }
-        .nav { background: #fff; padding: 12px 15px; border-radius: 8px; margin-bottom: 18px; font-size: 0.9rem; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
-        .nav span { cursor: pointer; color: var(--p); font-weight: 600; }
-        .nav span:hover { text-decoration: underline; }
-        
-        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 18px; }
-        .card { background: #fff; padding: 22px; border-radius: 12px; border-top: 4px solid var(--p); box-shadow: 0 4px 10px rgba(0,0,0,0.06); cursor: pointer; transition: 0.2s; }
-        .card:hover { transform: translateY(-4px); border-top-color: var(--g); }
-        .card h3 { margin: 0 0 8px; color: var(--p); }
-        .card p { margin: 0 0 12px; font-size: 0.9rem; color: #555; }
-        
-        .btns { display: flex; gap: 12px; justify-content: center; margin-top: 22px; flex-wrap: wrap; }
-        .btn { padding: 12px 24px; border-radius: 8px; font-weight: 600; cursor: pointer; text-decoration: none; border: none; font-size: 0.95rem; }
-        .read { background: var(--p); color: #fff; }
-        .read:hover { background: var(--s); }
-        .dl { background: #e9ecef; color: #222; border: 1px solid #ccc; }
-        .dl:hover { background: #dde0e3; }
-        
-        .row { background: #fff; padding: 16px 20px; margin-bottom: 10px; border-radius: 8px; border-left: 4px solid var(--g); display: flex; justify-content: space-between; align-items: center; cursor: pointer; font-weight: 600; box-shadow: 0 2px 5px rgba(0,0,0,0.04); }
-        .row:hover { background: #eef7f2; }
-        .box { background: #fff; padding: 30px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.06); line-height: 1.9; font-size: 1.08rem; }
-        .box h2 { color: var(--p); margin-top: 0; border-bottom: 2px solid #eee; padding-bottom: 12px; }
-
-        /* Language Specific Styling */
-        .rtl-ur { direction: rtl; text-align: right; font-family: 'Noto Nastaliq Urdu', serif; line-height: 2.5; font-size: 1.25rem; }
-        .rtl-ar { direction: rtl; text-align: right; font-family: 'Amiri', serif; line-height: 2.2; font-size: 1.35rem; }
-        .rtl-row { direction: rtl; border-left: none; border-right: 4px solid var(--g); }
+        body {
+            font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 0;
+            line-height: 1.7;
+        }
+        header {
+            background: linear-gradient(135deg, #062b1a 0%, var(--primary) 60%, #105937 100%);
+            color: #fff;
+            padding: 26px 16px 30px;
+            text-align: center;
+            border-bottom: 4px solid var(--gold);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+        }
+        .bismillah {
+            font-family: 'Amiri', serif;
+            font-size: 1.45rem;
+            color: #f3d786;
+            margin-bottom: 6px;
+            letter-spacing: 0.5px;
+        }
+        header h1 { margin: 0; font-size: 2rem; font-weight: 700; letter-spacing: 0.4px; }
+        header p { margin: 6px 0 18px; opacity: 0.9; font-size: 0.95rem; }
+        .top-controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 16px;
+        }
+        .lang-btn {
+            background: rgba(255,255,255,0.12);
+            color: #fff;
+            border: 1px solid rgba(255,255,255,0.35);
+            padding: 7px 15px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.88rem;
+            transition: all 0.2s;
+        }
+        .lang-btn:hover { background: rgba(255,255,255,0.22); }
+        .lang-btn.active {
+            background: var(--gold);
+            color: #062b1a;
+            border-color: var(--gold);
+            box-shadow: 0 2px 8px rgba(198,156,50,0.4);
+        }
+        .converter-trigger {
+            background: #ffffff;
+            color: var(--primary);
+            border: none;
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.88rem;
+            cursor: pointer;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+            transition: transform 0.2s;
+        }
+        .converter-trigger:hover { transform: translateY(-2px); background: var(--gold-light); }
+        .search-wrap { max-width: 520px; margin: 0 auto; position: relative; }
+        #search {
+            width: 100%;
+            padding: 12px 20px;
+            border-radius: 50px;
+            border: none;
+            outline: none;
+            font-size: 0.95rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+        }
+        .container { max-width: 960px; margin: 24px auto 50px; padding: 0 16px; }
+        .breadcrumb {
+            background: var(--card);
+            padding: 12px 18px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            font-size: 0.92rem;
+            border: 1px solid var(--border);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+        }
+        .breadcrumb span { cursor: pointer; color: var(--primary); font-weight: 600; }
+        .breadcrumb span:hover { text-decoration: underline; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 20px; }
+        .book-card {
+            background: var(--card);
+            border-radius: 14px;
+            padding: 24px;
+            border: 1px solid var(--border);
+            border-top: 5px solid var(--primary);
+            box-shadow: 0 6px 18px rgba(0,0,0,0.05);
+            cursor: pointer;
+            transition: all 0.25s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .book-card:hover { transform: translateY(-5px); border-top-color: var(--gold); box-shadow: 0 12px 24px rgba(10,66,40,0.12); }
+        .badge {
+            display: inline-block;
+            background: var(--gold-light);
+            color: #7c5d0b;
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            margin-bottom: 10px;
+            width: fit-content;
+        }
+        .book-card h3 { margin: 0 0 8px; color: var(--primary); font-size: 1.25rem; }
+        .book-card p { margin: 0 0 14px; font-size: 0.92rem; color: var(--muted); }
+        .option-box {
+            background: var(--card);
+            padding: 36px 24px;
+            border-radius: 16px;
+            text-align: center;
+            border: 1px solid var(--border);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+        }
+        .option-box h2 { color: var(--primary); margin: 0 0 10px; font-size: 1.7rem; }
+        .action-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-top: 26px; }
+        .btn {
+            padding: 14px 28px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            text-decoration: none;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.2s;
+        }
+        .btn-read { background: var(--primary); color: #fff; }
+        .btn-read:hover { background: var(--primary-light); transform: translateY(-2px); }
+        .btn-dl { background: #eef2f0; color: var(--text); border: 1px solid #cbd5d0; }
+        .btn-dl:hover { background: #e1e8e4; }
+        .section-head { color: var(--primary); margin: 0 0 16px; font-size: 1.35rem; }
+        .list-row {
+            background: var(--card);
+            padding: 16px 20px;
+            margin-bottom: 10px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            border-left: 5px solid var(--gold);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+        .list-row:hover { background: #eef6f2; border-left-color: var(--primary); transform: translateX(3px); }
+        .topic-count {
+            font-size: 0.82rem;
+            background: #edf3f0;
+            color: var(--primary);
+            padding: 4px 10px;
+            border-radius: 20px;
+            white-space: nowrap;
+        }
+        .reader-card {
+            background: var(--card);
+            padding: 32px 26px;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.06);
+        }
+        .reader-toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding-bottom: 14px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #edf2ef;
+        }
+        .font-controls button {
+            background: #eef3f0;
+            border: 1px solid #cdd8d2;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-left: 4px;
+        }
+        .reader-card h2 { color: var(--primary); margin: 0 0 18px; font-size: 1.5rem; }
+        .reader-body { font-size: 1.12rem; line-height: 2; color: #1e2622; }
+        .reader-nav {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+            gap: 10px;
+        }
+        .rtl-ur { direction: rtl; text-align: right; font-family: 'Noto Nastaliq Urdu', serif; line-height: 2.5; }
+        .rtl-ar { direction: rtl; text-align: right; font-family: 'Amiri', serif; line-height: 2.2; }
+        .rtl-row { direction: rtl; border-left: 1px solid var(--border); border-right: 5px solid var(--gold); }
+        .rtl-row:hover { transform: translateX(-3px); border-right-color: var(--primary); }
+        .converter-panel {
+            background: #fff;
+            border-radius: 16px;
+            padding: 28px;
+            border: 2px solid var(--gold);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        .converter-panel h2 { margin-top: 0; color: var(--primary); }
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; font-weight: 600; margin-bottom: 6px; font-size: 0.92rem; }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 11px 14px;
+            border: 1px solid #cbd5d0;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 0.95rem;
+        }
+        .form-group textarea { min-height: 160px; resize: vertical; }
+        .conv-tabs { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
+        .conv-tab { padding: 9px 16px; border-radius: 8px; border: 1px solid var(--border); background: #f4f7f5; font-weight: 600; cursor: pointer; }
+        .conv-tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+        .alert-box {
+            background: #e8f5ee;
+            border-left: 4px solid var(--primary);
+            padding: 12px 16px;
+            border-radius: 8px;
+            margin-bottom: 18px;
+            font-size: 0.9rem;
+        }
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: var(--muted);
+            font-size: 0.88rem;
+            border-top: 1px solid var(--border);
+            background: #fff;
+        }
     </style>
 </head>
 <body>
 
 <header>
+    <div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
     <h1 id="site-title">मकतबा-ए-सीरत</h1>
     <p id="site-sub">इस्लामी कुतुब का डिजिटल ख़ज़ाना — फ़स्ल-दर-फ़स्ल मुताला</p>
-    
-    <!-- 4 Zabaanon ke Button -->
-    <div class="lang-bar">
-        <button class="lang-btn active" onclick="setLang('hi')">हिंदी (Hindi)</button>
-        <button class="lang-btn" onclick="setLang('ur')">اردو (Urdu)</button>
-        <button class="lang-btn" onclick="setLang('en')">English</button>
-        <button class="lang-btn" onclick="setLang('ar')">العربية (Arabi)</button>
+
+    <div class="top-controls">
+        <button class="lang-btn active" onclick="setLang('hi', this)">हिंदी (Hindi)</button>
+        <button class="lang-btn" onclick="setLang('ur', this)">اردو (Urdu)</button>
+        <button class="lang-btn" onclick="setLang('en', this)">English</button>
+        <button class="lang-btn" onclick="setLang('ar', this)">العربية (Arabi)</button>
+        <button class="converter-trigger" onclick="go('converter')">🛠️ + Kitab / Fasl Converter</button>
     </div>
 
-    <input type="text" id="search" placeholder="किताब तलाश करें..." onkeyup="render()">
+    <div class="search-wrap">
+        <input type="text" id="search" placeholder="किताब या फ़स्ल तलाश करें..." onkeyup="render()">
+    </div>
 </header>
 
-<div class="wrap">
-    <div id="nav" class="nav"></div>
+<div class="container">
+    <div id="nav" class="breadcrumb"></div>
     <div id="app"></div>
 </div>
 
+<footer>
+    मकतबा-ए-सीरत — डिजिटल इस्लामी लाइब्रेरी | सभी किताबें फ़स्ल-दर-फ़स्ल और मौज़ू-दर-मौज़ू उपलब्ध हैं।
+</footer>
+
 <script>
-// Website ke Buttons aur Labels (4 Zabaano mein)
 const uiText = {
-    hi: { title: "मकतबा-ए-सीरत", sub: "इस्लामी कुतुब का डिजिटल ख़ज़ाना — फ़स्ल-दर-फ़स्ल मुताला", search: "किताब का नाम तलाश करें...", home: "🏠 तमाम किताबें", faslHead: "फ़स्लें (अध्याय)", topicHead: "मौज़ूआत (विषय)", readBtn: "📖 Read (ऑनलाइन पढ़ें)", dlBtn: "⬇️ Download PDF", author: "मुसन्निफ़", open: "खोलें →", readTopic: "पढ़ें ›" },
-    ur: { title: "مکتبہ سیرت", sub: "اسلامی کتب کا ڈیجیٹل خزانہ — فصل در فصل مطالعہ", search: "کتاب تلاش کریں...", home: "🏠 تمام کتابیں", faslHead: "فصلیں (ابواب)", topicHead: "موضوعات", readBtn: "📖 آن لائن پڑھیں (Read)", dlBtn: "⬇️ پی ڈی ایف ڈاؤن لوڈ", author: "مصنف", open: "کھولیں ←", readTopic: "پڑھیں ‹" },
-    en: { title: "Maktaba-e-Seerat", sub: "Digital Islamic Library — Chapter-wise Study", search: "Search book title...", home: "🏠 All Books", faslHead: "Chapters (Faslein)", topicHead: "Topics (Mauzuat)", readBtn: "📖 Read Online", dlBtn: "⬇️ Download PDF", author: "Author", open: "Open →", readTopic: "Read ›" },
-    ar: { title: "مكتبة السيرة", sub: "المكتبة الإسلامية الرقمية — دراسة فصلية", search: "ابحث عن كتاب...", home: "🏠 جميع الكتب", faslHead: "الفصول", topicHead: "المواضيع", readBtn: "📖 اقرأ الكتاب", dlBtn: "⬇️ تحميل PDF", author: "المؤلف", open: "افتح ←", readTopic: "اقرأ ‹" }
+    hi: {
+        title: "मकतबा-ए-सीरत",
+        sub: "इस्लामी कुतुब का डिजिटल ख़ज़ाना — फ़स्ल-दर-फ़स्ल मुताला",
+        search: "किताब या फ़स्ल तलाश करें...",
+        home: "🏠 तमाम किताबें",
+        faslHead: "फ़स्लें (अध्याय)",
+        topicHead: "मौज़ूआत (विषय)",
+        readBtn: "📖 Read (फ़स्ल-दर-फ़स्ल पढ़ें)",
+        dlBtn: "⬇️ Download PDF",
+        author: "मुसन्निफ़",
+        open: "किताब खोलें →",
+        readTopic: "पढ़ें ›",
+        prev: "‹ पिछला मौज़ू",
+        next: "अगला मौज़ू ›",
+        topicsLabel: "मौज़ूआत",
+        fasleinCount: "फ़स्लें"
+    },
+    ur: {
+        title: "مکتبہ سیرت",
+        sub: "اسلامی کتب کا ڈیجیٹل خزانہ — فصل در فصل مطالعہ",
+        search: "کتاب یا فصل تلاش کریں...",
+        home: "🏠 تمام کتابیں",
+        faslHead: "فصلیں (ابواب)",
+        topicHead: "موضوعات",
+        readBtn: "📖 آن لائن پڑھیں (Read)",
+        dlBtn: "⬇️ پی ڈی ایف ڈاؤن لوڈ",
+        author: "مصنف",
+        open: "کتاب کھولیں ←",
+        readTopic: "پڑھیں ‹",
+        prev: "پچھلا موضوع ›",
+        next: "‹ اگلا موضوع",
+        topicsLabel: "موضوعات",
+        fasleinCount: "فصلیں"
+    },
+    en: {
+        title: "Maktaba-e-Seerat",
+        sub: "Digital Islamic Library — Chapter-wise Study",
+        search: "Search book or chapter...",
+        home: "🏠 All Books",
+        faslHead: "Chapters (Faslein)",
+        topicHead: "Topics (Mauzuat)",
+        readBtn: "📖 Read Chapter-wise",
+        dlBtn: "⬇️ Download PDF",
+        author: "Author",
+        open: "Open Book →",
+        readTopic: "Read ›",
+        prev: "‹ Previous Topic",
+        next: "Next Topic ›",
+        topicsLabel: "Topics",
+        fasleinCount: "Chapters"
+    },
+    ar: {
+        title: "مكتبة السيرة",
+        sub: "المكتبة الإسلامية الرقمية — دراسة فصلية",
+        search: "ابحث عن كتاب أو فصل...",
+        home: "🏠 جميع الكتب",
+        faslHead: "الفصول",
+        topicHead: "المواضيع",
+        readBtn: "📖 اقرأ الكتاب (فصلاً بفصل)",
+        dlBtn: "⬇️ تحميل PDF",
+        author: "المؤلف",
+        open: "افتح الكتاب ←",
+        readTopic: "اقرأ ‹",
+        prev: "الموضوع السابق ›",
+        next: "‹ الموضوع التالي",
+        topicsLabel: "مواضيع",
+        fasleinCount: "فصول"
+    }
 };
 
-// =========================================================================
-// YAHAN APNI 24 FASLON WALI SEERAT KI KITAB KA DATA BHAREIN
-// Har jagah hi (Hindi), ur (Urdu), en (English), ar (Arabi) ka sahih text likhein
-// =========================================================================
-const books = [
-    {
-        title: {
-            hi: "सीरत-उन-नबी ﷺ (24 फ़स्लें)",
-            ur: "سیرت النبی ﷺ (24 فصلیں)",
-            en: "Seerat-un-Nabi ﷺ (24 Chapters)",
-            ar: "السيرة النبوية ﷺ (٢٤ فصلاً)"
+const defaultBooks = [
+  {
+    "id": "seerat-syed-ul-bashar",
+    "title": {
+      "hi": "सीरत-ए-सैयद-उल-बशर ﷺ",
+      "ur": "سیرتِ سید البشر ﷺ",
+      "en": "Seerat-e-Syed-ul-Bashar ﷺ",
+      "ar": "سيرة سيد البشر ﷺ"
+    },
+    "author": {
+      "hi": "इस्लामी कुतुब ख़ाना",
+      "ur": "اسلامی کتب خانہ",
+      "en": "Islamic Library",
+      "ar": "المكتبة الإسلامية"
+    },
+    "desc": {
+      "hi": "नबी-ए-अकरम ﷺ की मुबारक ज़िंदगी, नसब, विलादत, अख़लाक़, मोजिज़ात और अहले-बैत का फ़स्ल-दर-फ़स्ल जामे बयान।",
+      "ur": "نبی اکرم ﷺ کی مبارک زندگی، نسب، ولادت، اخلاق، معجزات اور اہل بیت کا فصل در فصل جامع بیان۔",
+      "en": "Comprehensive chapter-wise account of the blessed life, lineage, birth, character, miracles, and family of Prophet Muhammad ﷺ.",
+      "ar": "بيان جامع ومفصل لحياة النبي الأكرم ﷺ ونسبه ومولده وأخلاقه ومعجزاته وأهل بيته."
+    },
+    "pdf": "#",
+    "faslein": [
+      {
+        "name": {
+          "hi": "फ़स्ल (1): नबी अकरम ﷺ का नसब मुबारक",
+          "ur": "فصل (1): نبی اکرم ﷺ کا نسب مبارک",
+          "en": "Chapter (1): Blessed Lineage of the Prophet ﷺ",
+          "ar": "الفصل (١): النسب المبارك للنبي الأكرم ﷺ"
         },
-        author: {
-            hi: "मुसन्निफ़ का नाम",
-            ur: "مصنف کا نام",
-            en: "Author Name",
-            ar: "اسم المؤلف"
-        },
-        desc: {
-            hi: "नबी-ए-करीम ﷺ की मुबारक ज़िंदगी के 24 अहम पहलुओं पर मुश्तमिल जामे किताब।",
-            ur: "نبی کریم ﷺ کی مبارک زندگی کے 24 اہم پہلوؤں پر مشتمل جامع کتاب۔",
-            en: "A comprehensive book covering 24 key chapters of the blessed life of Prophet Muhammad ﷺ.",
-            ar: "كتاب شامل يتناول ٢٤ فصلاً من السيرة العطرة للنبي محمد ﷺ."
-        },
-        pdf: "seerat-kitab.pdf", // Apni PDF file ka link yahan lagayein
-        faslein: [
-            // --- FASL 1 ---
-            {
-                name: {
-                    hi: "फ़स्ल 1: अरब के हालात और विलादत बा-सआदत",
-                    ur: "فصل 1: عرب کے حالات اور ولادت باسعادت",
-                    en: "Chapter 1: Conditions of Arabia & Blessed Birth",
-                    ar: "الفصل الأول: أحوال العرب والمولد المبارك"
-                },
-                topics: [
-                    {
-                        title: {
-                            hi: "मौज़ू 1: ज़माना-ए-जाहिलियत और मक्का मुकर्रमा",
-                            ur: "موضوع 1: زمانہ جاہلیت اور مکہ مکرمہ",
-                            en: "Topic 1: Era of Ignorance & Makkah",
-                            ar: "الموضوع الأول: عصر الجاهلية ومكة المكرمة"
-                        },
-                        text: {
-                            hi: "यहाँ आप अपनी हिंदी किताब का असली मज़मून पेस्ट करें। रबी-उल-अव्वल के मुबारक महीने में मक्का मुकर्रमा की सरज़मीन पर आफ़ताब-ए-रिसालत तुलू हुआ...",
-                            ur: "یہاں اس موضوع کا بالکل صحیح اردو ترجمہ لکھیں۔ ربیع الاول کے مبارک مہینے میں مکہ مکرمہ کی سرزمین پر آفتابِ رسالت طلوع ہوا...",
-                            en: "Write the exact English translation here. In the blessed month of Rabi-ul-Awwal, the sun of Prophethood rose in the land of Makkah...",
-                            ar: "اكتب الترجمة العربية الدقيقة هنا. في شهر ربيع الأول المبارك، أشرقت شمس الرسالة في أرض مكة المكرمة..."
-                        }
-                    }
-                ]
+        "topics": [
+          {
+            "title": {
+              "hi": "नबी-ए-अकरम ﷺ का नसब मुबारक",
+              "ur": "نبی اکرم ﷺ کا نسب مبارک",
+              "en": "Blessed Paternal Lineage",
+              "ar": "نسب النبي الأكرم ﷺ"
             },
-            // --- FASL 2 (Isi tarah Fasl 3 se Fasl 24 tak copy-paste karke jodein) ---
-            {
-                name: {
-                    hi: "फ़स्ल 2: बचपन और परवरिश",
-                    ur: "فصل 2: بچپن اور پرورش",
-                    en: "Chapter 2: Childhood and Upbringing",
-                    ar: "الفصل الثاني: الطفولة والنشأة"
-                },
-                topics: [
-                    {
-                        title: {
-                            hi: "मौज़ू 1: हलीमा सादिया रज़ि. की आगोश में",
-                            ur: "موضوع 1: حضرت حلیمہ سعدیہ کی آغوش میں",
-                            en: "Topic 1: Under the Care of Halimah Sa'diyah",
-                            ar: "الموضوع الأول: في كفالة حليمة السعدية"
-                        },
-                        text: {
-                            hi: "यहाँ फ़स्ल 2 के पहले मौज़ू का हिंदी मज़मून लिखें...",
-                            ur: "یہاں فصل 2 کے پہلے موضوع کا اردو متن لکھیں...",
-                            en: "Write the English text for Chapter 2, Topic 1 here...",
-                            ar: "اكتب النص العربي للفصل الثاني هنا..."
-                        }
-                    }
-                ]
+            "text": {
+              "hi": "अबू अल-क़ासिम मुहम्मद, बिन अब्दुल्लाह, बिन अब्दुल मुत्तलिब, बिन हाशिम, बिन अब्द मुनाफ़, बिन कुसय, बिन किलाब, बिन मुर्रा, बिन क़ाब, बिन लुवई, बिन ग़ालिब, बिन फ़िहर, बिन मालिक, बिन नझर, बिन किनाना, बिन ख़ुज़ैमा, बिन मुद्रिका, बिन इलयास, बिन मुजर, बिन निज़ार, बिन मअद, बिन अदनान।\nबिन उद, बिन उद्द, बिन मुकवविम, बिन नाहूर, बिन तेरह, बिन यारुब, बिन यशजब, बिन नाबित, बिन इस्माईल, बिन इब्राहीम खलीलुल्लाह (عليما السلام), बिन तारह (आज़र), बिन नाहूर, बिन शारूख, बिन राऊ, बिन फालख, बिन आबर, बिन शालख, बिन अजफखशज, बिन साम, बिन नूह, बिन लामक, बिन मतूशलख, बिन अख़नूख (इदरीस عليہ السلام - ये आदम अलैहिस्सलाम की संतान में पहले नबी थे, जिन्हें लिखने की विद्या दी गई)।\nबिन यारद, बिन महलएल, बिन कयनन, बिन यानश, बिन शीस, बिन आदम (عليہ السلام)।\n\nइस सिलसिला नसब में अदनान तक सभी लोग मुत्तफीक हैं, लेकिन उसके बाद के कुछ नामों पर थोड़ा एखतिलाफ है। फिर भी, इस बात पर सबका इत्तेफाक है कि नबी-ए-अकरम ﷺ का नसब मुबारक हज़रत इस्माईल बिन हज़रत इब्राहीम (عليما السلام) से जुड़ता है। फ़िहर बिन मालिक का लकब \"कुरेश\" है। \"कुरेश\" औलाद-ए-नज़र को कहा जाता है। कुछ लोगों का मानना है कि यह फ़िहर की औलाद के लिए इस्तेमाल होता है, और कुछ की राय इससे अलग है। लेकिन पहली बात सबसे सही और ज्यादा मशहूर है।",
+              "ur": "ابو القاسم محمد بن عبداللہ بن عبدالمطلب بن ہاشم بن عبد مناف بن قصی بن کلاب بن مرہ بن کعب بن لؤی بن غالب بن فہر بن مالک بن نضر بن کنانہ بن خزیمہ بن مدرکہ بن الیاس بن مضر بن نزار بن معد بن عدنان۔ عدنان تک تمام مؤرخین متفق ہیں اور آپ ﷺ کا سلسلہ نسب حضرت اسماعیل بن حضرت ابراہیم علیہما السلام سے جا ملتا ہے۔",
+              "en": "Abu al-Qasim Muhammad, son of Abdullah, son of Abdul Muttalib, son of Hashim, son of Abd Manaf, son of Qusayy, son of Kilab, son of Murrah, son of Ka'b, son of Lu'ayy, son of Ghalib, son of Fihr (Quraysh), son of Malik, son of Nadr, son of Kinanah, son of Khuzaymah, son of Mudrikah, son of Ilyas, son of Mudar, son of Nizar, son of Ma'add, son of Adnan — reaching up to Prophet Ismail, Prophet Ibrahim, Prophet Nuh, and Prophet Adam (peace be upon them).",
+              "ar": "أبو القاسم محمد بن عبد الله بن عبد المطلب بن هاشم بن عبد مناف بن قصي بن كلاب بن مرة بن كعب بن لؤي بن غالب بن فهر بن مالك بن النضر بن كنانة بن خزيمة بن مدركة بن إلياس بن مضر بن نزار بن معد بن عدنان، ويتصل نسبه الشريف بإسماعيل بن إبراهيم عليهما السلام."
             }
+          },
+          {
+            "title": {
+              "hi": "वालिदा का नसब मुबारक और ईमान लाना",
+              "ur": "والدہ ماجدہ کا نسب مبارک اور ایمان لانا",
+              "en": "Maternal Lineage & Mother's Faith",
+              "ar": "نسب والدته وإيمانها"
+            },
+            "text": {
+              "hi": "वालिदा का नसब मुबारक:\nआमिना बिन्त वहब, बिन अब्द मनाफ़, बिन जुहर, बिन किलाब, बिन मुर्रा, बिन काब, बिन लुवई।\n\"लुवई\" तक नबी-ए-अकरम ﷺ के वालिद और वालिदा का नसब मुबारक एक हो जाता है।\n\nआप ﷺ की वालिदा का ईमान लाना:\nनबी अकरम ﷺ हजून क़ब्रिस्तान (हजून इस जगह का नाम है जहां पर मक्का मुकर्रमा का मशहूर कब्रिस्तान “जन्नतुल मोअल्ला” है) में तशरीफ ले गए, ग़मगीन और रंजीदा, कुछ वक़्त वहाँ ठहरे रहे, फिर खुश होकर वापस आए। आपने इरशाद फ़रमाया: \"मैंने अपने परवरदिगार बुज़ुर्ग व बरतर से सवाल किया था, उसने मेरी वालिदा को ज़िंदा किया, वह ईमान लाईं, फिर उन्हें वापस लौटा दिया।\" ",
+              "ur": "والدہ ماجدہ کا نسب: آمنہ بنت وہب بن عبد مناف بن زہرہ بن کلاب بن مرہ بن کعب بن لؤی۔ کلاب/لؤی پر والدین کا نسب ایک ہو جاتا ہے۔ نبی اکرم ﷺ حجون (جنت المعلیٰ) تشریف لے گئے اور فرمایا: میں نے اپنے رب سے سوال کیا تو اللہ نے میری والدہ کو زندہ فرمایا، وہ ایمان لائیں اور پھر واپس لوٹا دی گئیں۔",
+              "en": "Mother's Lineage: Aminah bint Wahb, bin Abd Manaf, bin Zuhrah, bin Kilab, bin Murrah, bin Ka'b, bin Lu'ayy — uniting with the paternal lineage at Kilab/Lu'ayy. The Prophet ﷺ visited Hujun (Jannat al-Mu'alla) and stated that Allah brought his mother back to life upon his supplication, she believed in him, and then returned.",
+              "ar": "نسب والدته: آمنة بنت وهب بن عبد مناف بن زهرة بن كلاب بن مرة بن كعب بن لؤي. ويلتقي نسب الوالدين عند كلاب. وقد زار النبي ﷺ الحجون ودعا ربه فأحيا الله أمه فآمنت به ثم رُدّت."
+            }
+          }
         ]
-    }
+      },
+      {
+        "name": {
+          "hi": "फ़स्ल (2): नबी अकरम ﷺ की विलादत",
+          "ur": "فصل (2): نبی اکرم ﷺ کی ولادت باسعادت",
+          "en": "Chapter (2): Blessed Birth of the Prophet ﷺ",
+          "ar": "الفصل (٢): ولادة النبي الأكرم ﷺ"
+        },
+        "topics": [
+          {
+            "title": {
+              "hi": "विलादत का साल, तारीख और मकाम",
+              "ur": "ولادت کا سال، تاریخ اور مقام",
+              "en": "Year, Date & Place of Birth",
+              "ar": "سنة الولادة وتاريخها ومكانها"
+            },
+            "text": {
+              "hi": "विलादत:\nहज़रत मुहम्मद ﷺ का जन्म मक्का मुकर्रमा में “आमुल फ़ील” के साल में हुआ (जिस साल हाथियों के लश्कर ने खाना-ए-काबा पर चढ़ाई की थी)। कुछ लोग कहते हैं कि इसके एक साल बाद हुई, और कुछ कहते हैं कि चालीस साल बाद हुई, क़ौल-ए-अव्वल ज़्यादा सही है।\n\nविलादत की तारीख:\nनबी-ए-अकरम ﷺ की पैदाइश सोमवार के दिन हुई, जब रबीउल अव्वल की दो रातें बीत चुकी थीं, कुछ के अनुसार यह आठ रातों बाद हुई, और बहुत से उलमा ने इसे सही माना है। एक राय यह भी है कि बारह रातों बाद हुई। इब्ने इस्हाक ने इसके अलावा कोई क़ौल नकल नहीं किया। कुछ का कहना है कि यह रमज़ान की बारहवीं रात को हुई।\n\nविलादत की जगह और अजीब वाक़ियात:\nआपकी वालिदा (आमिना) को अय्याम-ए-तशरीक (11, 12, 13 जिल हिज्जा) में \"शिअब-ए-अबी तालिब\" में जमराह वुस्ता के पास हमल ठहरा। आपकी पैदाइश की रात कुछ अजीब घटनाएँ हुईं: ईरान के राजा \"किसरा\" (शाही फ़ारस नौशीरवां) के महल में भूकंप आया, जिससे उसके चौदह बुर्ज गिर गए। ईरान के अग्नि मंदिर में हज़ार साल से जल रही आग बुझ गई। \"बूहयरा-ए-सावा\" (सावा: ईरान के मशहूर शहर “रे” के करीब एक शहर था, बूहयरा: झील या तालाब) का पानी सूख गया, जिससे ईरान का राजा डर गया।",
+              "ur": "آپ ﷺ کی ولادت مکہ مکرمہ میں عام الفیل میں پیر کے دن ربیع الاول میں ہوئی۔ شبِ ولادت کسریٰ کے محل کے چودہ کنگرے گر گئے، فارس کا ہزار سالہ آتش کدہ بجھ گیا اور بحیرہ ساوہ خشک ہو گیا۔",
+              "en": "The Prophet ﷺ was born in Makkah in the Year of the Elephant (Am al-Fil) on a Monday in Rabi al-Awwal. On the night of his birth, fourteen balconies of Kisra's palace collapsed, the thousand-year-old fire of Persia went out, and Lake Sawah dried up.",
+              "ar": "وُلد النبي ﷺ بمكة المكرمة عام الفيل يوم الاثنين في شهر ربيع الأول. وفي ليلة مولده ارتجس إيوان كسرى وسقطت منه أربع عشرة شرفة، وخمدت نار فارس، وغاضت بحيرة ساوة."
+            }
+          }
+        ]
+      },
+      {
+        "name": {
+          "hi": "फ़स्ल (3): नबी अकरम ﷺ के बचपन और जवानी के हालात",
+          "ur": "فصل (3): نبی اکرم ﷺ کے بچپن اور جوانی کے حالات",
+          "en": "Chapter (3): Childhood, Travels & Marriage",
+          "ar": "الفصل (٣): أحوال النبي ﷺ في طفولته وشبابه"
+        },
+        "topics": [
+          {
+            "title": {
+              "hi": "दूध माँ हलीमा सादिया और शक्क़-ए-सदर",
+              "ur": "رضاعی والدہ حلیمہ سعدیہ اور شقِ صدر",
+              "en": "Foster Mother Halimah & Splitting of the Chest",
+              "ar": "رضاعته عند حليمة السعدية وشق الصدر"
+            },
+            "text": {
+              "hi": "आपकी दूध माँ (रजाई माँ) हलीमा सादिया का किस्सा:\nजब हज़रत मुहम्मद ﷺ का जन्म हुआ, तो आपको आपके दादा, अब्दुल मुत्तलिब की गोद में दिया गया। उन्होंने आपको बनी साद बिन बक्र कबीले की एक औरत को दूध पिलाने के लिए सौंप दिया, जिनका नाम हलीमा बिंत अबी ज़ोऐब सादिया था।\nहज़रत हलीमा सादिया खुद बयान करती हैं: \"जब मैंने आपको अपनी गोद में लिया, तो मेरी दोनों छातियाँ दूध से भर गईं, तो आप ﷺ ने पेट भरकर दूध पिया, और आपके दूध भाई (रजाई) ने भी पूरी तरह से दूध पिया। फिर दोनों आराम से सो गए। हमारे पास एक बहुत कमजोर ऊंटनी थी, जब मेरे शौहर ने ऊंटनी को देखा, तो उसके थन दूध से भर चुके थे।\"\nजब हम अपने गांव लौटने लगे और मैं अपने गधे पर पैगंबर ﷺ के साथ सवार हुई, अल्लाह की कसम, वह इतनी तेजी से चलने लगा कि सभी लोगों के गधे पीछे छूट गए। बस्ती में पहुँचने पर मेरी बकरियाँ शाम को दूध से भरी हुई वापस आती थीं।\n\n(शक्क़-ए-सदर) सीने का चीरा जाना:\nजब हज़रत मुहम्मद ﷺ दो साल के हो गए, तो एक दिन वे बकरियों के पास थे। तभी उनका दूध-भाई घबराया हुआ दौड़ता आया और कहने लगा, \"मेरा कुरैशी भाई! उसे दो सफेद कपड़े वाले आदमियों ने पकड़ लिया, ज़मीन पर लिटा दिया और उसका पेट चीर दिया।\" हम फौरन वहां पहुंचे तो देखा कि हज़रत मुहम्मद ﷺ खड़े हैं। उन्होंने फरमाया, 'मेरे पास दो सफेद कपड़े पहनने वाले आदमी आए, उन्होंने मुझे लिटाया, मेरा पेट चीरकर कुछ निकाला।' इसके बाद हलीमा सादिया आप ﷺ को आपकी वालिदा हज़रत आमिना के पास मक्का वापस ले आईं।\n\nदूसरी दूध माँ:\nआप ﷺ को अबू लहब की नौकरानी 'सुवैबा' ने भी दूध पिलाया था। आपकी देखभाल उम्मे ऐमन (बरका बिन्त-ए-सालबा) हब्शिया ने की।",
+              "ur": "آپ ﷺ کو بنو سعد کی حضرت حلیمہ سعدیہ نے دودھ پلایا جس سے ان کے گھر میں بے پناہ برکتیں نازل ہوئیں۔ دو سال کی عمر میں شقِ صدر کا واقعہ پیش آیا۔ اس سے قبل ابو لہب کی باندی ثویبہ نے بھی آپ ﷺ کو دودھ پلایا تھا۔",
+              "en": "The Prophet ﷺ was nursed by Halimah Sa'diyah of Banu Sa'd, bringing immense blessings to her household. At age two, the miraculous event of Shaqq al-Sadr (splitting of the chest) occurred. Thuwaybah had also nursed him earlier.",
+              "ar": "أرضعته حليمة السعدية من بني سعد فحلّت البركة في بيتها، ووقعت حادثة شق الصدر وهو ابن سنتين، كما أرضعته ثويبة مولاة أبي لهب."
+            }
+          },
+          {
+            "title": {
+              "hi": "वालिदैन व दादा का इंतिकाल और शाम के सफ़र",
+              "ur": "والدین و دادا کا انتقال اور شام کے اسفار",
+              "en": "Bereavement & Journeys to Syria",
+              "ar": "وفاة والديه وجده ورحلاته إلى الشام"
+            },
+            "text": {
+              "hi": "आप ﷺ के पिता, माता और दादा का निधन:\nआप ﷺ के पिता अब्दुल्लाह का इंतिकाल यसरिब (मदीना का पुराना नाम) में हुआ। जब हज़रत मुहम्मद ﷺ 6 साल के हुए, तो उनकी वालिदा आमिना का इंतिकाल हो गया और आप दादा अब्दुल मुत्तलिब के पास रहे। जब आप 8 साल, 2 महीने 10 दिन के हुए, तो अब्दुल मुत्तलिब का भी इंतिकाल हो गया। इसके बाद आपके सरपरस्त आपके चाचा अबू तालिब बने। आप अपनी कौम में \"अमीन\" के नाम से मशहूर थे।\n\nशाम (सीरिया) का पहला सफर:\nजब हज़रत मुहम्मद ﷺ 12 साल, 2 महीने और 10 दिन के हुए, तो आप अपने चाचा अबू तालिब के साथ व्यापार के लिए बसरा (शाम) पहुंचे। वहां 'बहीरा' नाम के एक ईसाई राहिब ने आपको पहचाना और आपका हाथ पकड़ कर कहा: \"هذا رسولُ اللهِ إلى العَالَمِينَ، يَبْعَثُهُ اللهُ رحمةً للعالمينَ\" (यह अल्लाह के रसूल हैं, जिन्हें अल्लाह पूरे आलम के लिए रहमत बनाकर भेजेगा)। उसने बताया कि हर पेड़ और पत्थर ने आपको सजदा किया है। बहीरा के मशवरे पर अबू तालिब यहूदियों के खतरे से बचाने के लिए आपको वापस मक्का ले आए।\n\nतिजारत के लिए शाम का दूसरा सफर:\nदूसरी दफा हज़रत खदीजा के गुलाम मैसराह के साथ तिजारत के लिए आप ﷺ मुल्क-ए-शाम तशरीफ ले गए। वहां राहिब 'नसतूरा' ने आपको पहचाना और दोपहर की सख्त गर्मी में दो फरिश्ते आप पर साया करते थे।",
+              "ur": "آپ ﷺ کے والد کا انتقال آپ کی ولادت سے قبل یثرب میں ہوا، 6 سال کی عمر میں والدہ اور 8 سال کی عمر میں دادا عبدالمطلب کا انتقال ہوا۔ 12 سال کی عمر میں ابو طالب کے ساتھ شام کا پہلا سفر کیا جہاں بحیرا راہب نے آپ کو پہچانا۔",
+              "en": "His father Abdullah passed away in Yathrib before his birth; his mother Aminah passed away when he was 6, and his grandfather Abdul Muttalib when he was 8. At 12, he traveled to Syria with Abu Talib where monk Bahira recognized him, and later traveled for Khadijah with Maysarah.",
+              "ar": "توفي والده عبد الله بيثرب، وتوفيت أمه وهو ابن ست سنين، وجده وهو ابن ثماني سنين، فكفله عمه أبو طالب. وسافر إلى الشام مرتين حيث عرفه الراهب بحيرا ثم نسطورا."
+            }
+          },
+          {
+            "title": {
+              "hi": "हज़रत ख़दीजा से निकाह, नुबूवत और मिअराज",
+              "ur": "حضرت خدیجہ سے نکاح، نبوت اور معراج",
+              "en": "Marriage to Khadijah, Prophethood & Mi'raj",
+              "ar": "زواجه بخديجة والبعثة والإسراء والمعراج"
+            },
+            "text": {
+              "hi": "हज़रत ख़दीजा से निकाह:\nआप ﷺ का निकाह 25 साल 2 महीने 10 दिन की उम्र में हज़रत ख़दीजा رضی اللہ عنہا से हुआ। औरतों में सबसे पहले हज़रत ख़दीजा, मर्दों में हज़रत अबू बक्र सिद्दीक और लड़कों में हज़रत अली ने इस्लाम कबूल किया। 35 साल की उम्र में काबा की तामीर के वक्त आपने हजर-ए-अस्वद को अपनी जगह रखवाया।\n\nनुबूवत और पहली वही:\n40 साल की उम्र में ग़ार-ए-हिरा में हज़रत जिबरील अलैहिस्सलाम पहली वही लेकर आए: \"إقرأ بِاسْمِ رَبِّكَ الَّذِي خَلَقَ...\"। वरक़ा बिन नौफल ने आपकी नबूवत की तस्दीक की। मक्का में आपने 13 साल दावत दी, क़ुरैश ने बायकॉट किया, और 49 साल की उम्र में चाचा अबू तालिब और हज़रत ख़दीजा की वफ़ात हुई।\n\nमिअराज:\n51 साल और 9 महीने की उम्र में आपको मक्का से बैतुल मुक़द्दस और फिर सातों आसमानों की सैर कराई गई, जहाँ तमाम अम्बिया से मुलाकात हुई और पाँच वक्त की नमाज़ें फ़र्ज़ की गईं।",
+              "ur": "25 سال کی عمر میں حضرت خدیجہ سے نکاح ہوا۔ 40 سال کی عمر میں غارِ حرا میں پہلی وحی نازل ہوئی۔ 51 سال کی عمر میں معراج کا عظیم معجزہ پیش آیا اور پانچ نمازیں فرض ہوئیں۔",
+              "en": "At 25, he married Khadijah (may Allah be pleased with her). At 40, the first revelation came in Cave Hira. At 51, the miraculous Night Journey (Isra and Mi'raj) took place and the five daily prayers were prescribed.",
+              "ar": "تزوج خديجة رضي الله عنها وهو ابن خمس وعشرين سنة، ونزل عليه الوحي في غار حراء وهو ابن أربعين، وأُسري به وعُرج إلى السماوات وفرضت الصلوات الخمس."
+            }
+          },
+          {
+            "title": {
+              "hi": "हिजरत-ए-मदीना और रास्ते के मोजिज़ात",
+              "ur": "ہجرتِ مدینہ اور راستے کے معجزات",
+              "en": "Migration (Hijrah) to Madinah",
+              "ar": "الهجرة النبوية إلى المدينة المنورة"
+            },
+            "text": {
+              "hi": "हिजरत की तारीख और साथी:\n53 साल की उम्र में 8 रबीउल अव्वल को आपने हज़रत अबू बक्र सिद्दीक رضی اللہ عنہ के साथ मक्का से मदीना की तरफ़ हिजरत की। दोनों ने ग़ार-ए-सौर में 3 दिन गुज़ारे, जहाँ काफ़िर बिल्कुल सिर पर आ पहुँचे थे और आपने फ़रमाया: \"अबू बक्र! तुम्हारा क्या ख्याल है उन दो लोगों के बारे में जिनका तीसरा अल्लाह है?\"\n\nसुराक़ा बिन मालिक और उम्मे मअबद का वाक़िया:\nरास्ते में सुराक़ा बिन मालिक के घोड़े के पैर ज़मीन में धँस गए और उसने अमन की दुआ मांगी। आगे चलकर उम्मे मअबद के ख़ेमे में एक दुबली-पतली बकरी के थनों पर आपने हाथ फेरा तो इतना दूध निकला कि सबने पेट भर कर पिया।\n\nमदीना में इस्तिक़बाल:\nमदीना पहुँचने पर आप बनी नज्जार के यहाँ ठहरे और अंसार व बच्चों ने ख़ुशी में \"तलअल बदरु अलैना...\" पढ़ा।",
+              "ur": "53 سال کی عمر میں حضرت ابو بکر صدیق کے ساتھ مدینہ کی طرف ہجرت فرمائی۔ غارِ ثور میں تین دن قیام کیا، راستے میں سراقہ کا گھوڑا زمین میں دھنسا اور ام معبد کی بکری میں برکت ہوئی۔",
+              "en": "At age 53, the Prophet ﷺ migrated to Madinah with Abu Bakr. They stayed three days in Cave Thawr; along the way Suraqah's horse sank into the sand, and Umm Ma'bad's frail goat miraculously yielded abundant milk.",
+              "ar": "هاجر النبي ﷺ مع أبي بكر الصديق إلى المدينة وعمره ٥٣ سنة، ومكثا في غار ثور ثلاث ليال، ووقعت معجزات منها غوص فرس سراقة وبركة شاة أم معبد."
+            }
+          }
+        ]
+      },
+      {
+        "name": {
+          "hi": "फ़स्ल (4): (फ़स्ल 4 का मज़मून यहाँ जोड़ें)",
+          "ur": "فصل (4): (فصل 4 کا مضمون یہاں شامل کریں)",
+          "en": "Chapter (4): (Add Chapter 4 Content Here)",
+          "ar": "الفصل (٤): (أضف محتوى الفصل الرابع هنا)"
+        },
+        "topics": [
+          {
+            "title": {
+              "hi": "फ़स्ल 4 — खाली स्थान (Converter से भरें)",
+              "ur": "فصل 4 — خالی جگہ",
+              "en": "Chapter 4 — Placeholder",
+              "ar": "الفصل الرابع — مكان مخصص"
+            },
+            "text": {
+              "hi": "आपने फ़स्ल 1, 2, 3 के बाद सीधे फ़स्ल 5 भेजी थी। आप ऊपर दिए गए '+ Kitab / Fasl Converter' बटन से फ़स्ल 4 का मज़मून यहाँ आसानी से जोड़ सकते हैं।",
+              "ur": "آپ نے فصل 3 کے بعد براہِ راست فصل 5 بھیجی تھی۔ آپ اوپر دیے گئے بٹن سے فصل 4 کا مضمون یہاں شامل کر سکتے ہیں۔",
+              "en": "Chapter 4 file was not included in the batch; you can easily add it using the built-in Converter button above.",
+              "ar": "يمكنك إضافة محتوى الفصل الرابع بسهولة عبر أداة الإضافة في الأعلى."
+            }
+          }
+        ]
+      },
+      {
+        "name": {
+          "hi": "फ़स्ल (5): नबी-ए-अकरम ﷺ के हज और उमरों का बयान",
+          "ur": "فصل (5): نبی اکرم ﷺ کے حج اور عمروں کا بیان",
+          "en": "Chapter (5): Hajj and Umrah of the Prophet ﷺ",
+          "ar": "الفصل (٥): بيان حج النبي الأكرم ﷺ وعمراته"
+        },
+        "topics": [
+          {
+            "title": {
+              "hi": "हज्जतुल विदा (विदाई हज) की मुकम्मल तफ़सील",
+              "ur": "حجۃ الوداع کی مکمل تفصیل",
+              "en": "Complete Account of the Farewell Pilgrimage (Hajjat al-Wada)",
+              "ar": "تفاصيل حجة الوداع"
+            },
+            "text": {
+              "hi": "आप ﷺ ने कितने हज किए?\nनबी-ए-अकरम ﷺ ने हिजरत के बाद सिर्फ एक हज किया था, जिसे “हज्जतुल विदा” कहा जाता है। हिजरत से पहले आप ﷺ ने 2 हज किए थे। हज 6 हिजरी में फ़र्ज़ हुआ। 9 हिजरी में हज़रत अबू बक्र को अमीर-ए-हज बनाया गया और हज़रत अली ने सूरह बराअत का ऐलान किया।\n\nहज्जतुल वदा (10 हिजरी):\n10 हिजरी में आप ﷺ तकरीबन 1,24,000 सहाबा के साथ हज के लिए रवाना हुए। ज़ुल-हुलैफ़ा से एहराम बाँधा। मक्का पहुँच कर तवाफ़-ए-क़ुदूम और सफ़ा-मरवा की सई की। 8 ज़िलहिज्जा को मिना, 9 ज़िलहिज्जा को अराफ़ात में ख़ुतबा दिया, फिर मुज़दलिफ़ा में रात गुज़ारी। 10 ज़िलहिज्जा को जमरा-ए-अक़बा की रमी की और मनहर में 100 ऊँटों की क़ुरबानी दी (63 अपने मुबारक हाथों से और बाक़ी हज़रत अली ने ज़बह किए)। 13 ज़िलहिज्जा को हज़रत आइशा को उमरा करवा कर मदीना वापस रवाना हुए। मक्का में कुल क़याम 10 दिन रहा।",
+              "ur": "آپ ﷺ نے ہجرت کے بعد ایک حج (حجۃ الوداع) 10 ہجری میں تقریباً 1,24,000 صحابہ کے ساتھ ادا فرمایا، جس میں منیٰ، عرفات، مزدلفہ کے مناسک ادا کیے اور 100 اونٹوں کی قربانی دی۔",
+              "en": "After Hijrah, the Prophet ﷺ performed one Hajj—Hajjat al-Wada in 10 AH—accompanied by roughly 124,000 companions, fulfilling the rites at Mina, Arafat, Muzdalifah, and sacrificing 100 camels.",
+              "ar": "حج النبي ﷺ بعد الهجرة حجة واحدة وهي حجة الوداع سنة ١٠ هـ مع نحو ١٢٤ ألفاً من الصحابة، وأدى المناسك في منى وعرفات ومزدلفة ونحر مئة بدنة."
+            }
+          },
+          {
+            "title": {
+              "hi": "आप ﷺ के चारों उमरे",
+              "ur": "آپ ﷺ کے چاروں عمرے",
+              "en": "The Four Umrahs of the Prophet ﷺ",
+              "ar": "عمرات النبي ﷺ الأربع"
+            },
+            "text": {
+              "hi": "आप ﷺ के तमाम उमरे 4 हैं, और सभी उमरे ज़िलक़ादा के महीने में हुए:\n1. उमरा-ए-हुदैबिया (6 हिजरी): इसमें मुशरिकीन ने रोक दिया तो सुलह हुदैबिया हुई और आपने वहीं 70 ऊँटों की क़ुरबानी देकर एहराम खोल दिया।\n2. उमरा-ए-क़ज़ा (7 हिजरी): अगले साल मक्का आकर उमरा अदा किया और 3 दिन ठहरे, इसी दौरान हज़रत मैमूना से निकाह हुआ।\n3. उमरा-ए-जि़राना (8 हिजरी): फ़तह-ए-मक्का और ग़ज़वा-ए-हुनैन/ता'इफ़ के बाद जि़राना से एहराम बाँध कर रात में उमरा अदा किया।\n4. चौथा उमरा: जो हज्जतुल विदा के साथ अदा किया गया।",
+              "ur": "آپ ﷺ نے کل چار عمرے ادا فرمائے اور چاروں ذوالقعدہ کے مہینے میں ہوئے: عمرہ حدیبیہ، عمرہ قضاء، عمرہ جعرانہ اور حجۃ الوداع کے ساتھ ادا کیا جانے والا عمرہ۔",
+              "en": "The Prophet ﷺ performed four Umrahs in total, all in the month of Dhul-Qa'dah: Umrah of Hudaybiyyah, Umrah al-Qada, Umrah of Ji'ranah, and the Umrah performed alongside Hajjat al-Wada.",
+              "ar": "اعتمر النبي ﷺ أربع عمرات كلهن في ذي القعدة: عمرة الحديبية، وعمرة القضاء، وعمرة الجعرانة، وعمرته مع حجته."
+            }
+          }
+        ]
+      },
+      {
+        "name": {
+          "hi": "फ़स्ल (6): नबी अकरम ﷺ के नाम मुबारक",
+          "ur": "فصل (6): نبی اکرم ﷺ کے اسمائے مبارکہ",
+          "en": "Chapter (6): Blessed Names of the Prophet ﷺ",
+          "ar": "الفصل (٦): أسماء النبي الأكرم ﷺ المباركة"
+        },
+        "topics": [
+          {
+            "title": {
+              "hi": "नबी-ए-अकरम ﷺ के मुबारक नाम और उनके मअनी",
+              "ur": "نبی اکرم ﷺ کے مبارک نام اور ان کے معانی",
+              "en": "Blessed Names & Their Meanings",
+              "ar": "أسماؤه المباركة ومعانيها"
+            },
+            "text": {
+              "hi": "नबी-ए-अकरम ﷺ ने फरमाया: \"मैं मुहम्मद हूँ, और मैं अहमद हूँ, और मैं माही हूँ (मेरे ज़रिए अल्लाह कुफ्र को मिटाता है), और मैं हाशिर हूँ (लोगों का हशर मेरे क़दमों पर होगा), और मैं आक़िब हूँ (मेरे बाद कोई पैग़म्बर नहीं)।\"\nएक रिवायत में है: मैं मुक़फ़्फ़ी हूँ, नबी-उत-तौबा हूँ, नबी-अल-मरहमा (रहमत वाले नबी) हूँ और नबी-अल-मलहमा हूँ।\n\nक़ुरआन में ज़िक्र किए गए नाम:\nअल्लाह तआला ने अपनी किताब में आप ﷺ को बशीर, नज़ीर, सिराज, मुनीर, रऊफ़-अर्रहीम, रहमतुल्लिल-आलमीन, मुहम्मद, अहमद, ताहा, यासीन, मुज़म्मिल, मुदस्सिर, अब्द, अब्दुल्लाह, नज़ीरुन मुबीन और मुज़क्किर फरमाया। इसके अलावा मुतवक्किल, फ़ातह, ख़ातम, ज़हूक (हंसमुख), क़त्ताल, अमीन, मुस्तफ़ा, रसूल, नबी, उम्मी और क़ुसम (ज़्यादा देने वाले और भलाई जमा करने वाले) भी आप ﷺ के नाम हैं।",
+              "ur": "آپ ﷺ کے مبارک ناموں میں محمد، احمد، ماحی، حاشر، عاقب، مقفی، نبی التوبہ، نبی الرحمہ، بشیر، نذیر، سراج منیر، طٰہٰ، یٰس، مزمل، مدثر، ضحوک اور قثم شامل ہیں۔",
+              "en": "The Prophet ﷺ said: 'I am Muhammad, Ahmad, Al-Mahi (the Eraser of disbelief), Al-Hashir (the Gatherer), and Al-Aqib (the Final Prophet).' In the Quran he is also named Bashir, Nadhir, Siraj Munir, Ta-Ha, Ya-Sin, Muzzammil, Muddaththir, and Rahmatul-lil-Alamin.",
+              "ar": "من أسمائه ﷺ: محمد، وأحمد، والماحي، والحاشر، والعاقب، والمقفي، ونبي التوبة، ونبي الرحمة، والبشير، والنذير، والسراج المنير، وطه، ويس، والمزمل، والمدثر."
+            }
+          }
+        ]
+      },
+      {
+        "name": {
+          "hi": "फ़स्ल (7): नबी-ए-अकरम ﷺ की सिफ़ात और हुलिया मुबारक",
+          "ur": "فصل (7): نبی اکرم ﷺ کی صفات اور حلیہ مبارک",
+          "en": "Chapter (7): Physical Appearance & Noble Features",
+          "ar": "الفصل (٧): صفات النبي الأكرم ﷺ وحليته الشريفة"
+        },
+        "topics": [
+          {
+            "title": {
+              "hi": "हुलिया मुबारक (क़द, चेहरा, बाल, चाल और मोहर-ए-नुबूवत)",
+              "ur": "حلیہ مبارک (قد، چہرہ، بال، چال اور مہرِ نبوت)",
+              "en": "Blessed Physical Description & Seal of Prophethood",
+              "ar": "وصف خلقته الشريفة وخاتم النبوة"
+            },
+            "text": {
+              "hi": "क़द और रंग:\nनबी-ए-अकरम ﷺ दरमियानी क़द के थे, दोनों कंधों के दरमियान का हिस्सा खूब चौड़ा था। रंग सफेद था जिसमें सुर्खी झलकती थी। बाल मुबारक घुंघराले थे, जब लंबे होते तो कानों की लौ तक पहुँच जाते। सफेदी सिर और दाढ़ी मुबारक में 20 बालों तक भी नहीं पहुँची थी।\n\nचेहरा, आँखें और गुफ़्तगू:\nचेहरा-ए-अनवर चौदहवीं रात के चाँद से भी ज़्यादा चमकता था। आँखों की सियाही निहायत उम्दा थी, पलकें दराज़ थीं, दाढ़ी मुबारक गुंजान थी। बात बहुत साफ और समझदारी भरी होती थी, अल्फ़ाज़ गोया कीमती मोती हों जो एक-एक करके पिरोए गए हों।\n\nचाल और मोहर-ए-नुबूवत:\nचलते वक्त क़दम ताक़त से उठाते और आगे को झुक कर तेज़ी और नर्मी से चलते थे, ऐसा मालूम होता कि किसी बुलंदी से उतर रहे हैं। दोनों कंधों के दरमियान मोहर-ए-नुबूवत थी। पसीना मुबारक मोती जैसा था और उसकी खुशबू मुश्क से ज़्यादा उम्दा थी। हज़रत अनस रज़ि. फ़रमाते हैं कि मैंने आप ﷺ की हथेली से ज़्यादा नर्म किसी रेशम को नहीं छुआ।",
+              "ur": "آپ ﷺ میانہ قد، روشن چہرہ جو چودھویں کے چاند سے زیادہ چمکتا تھا، کشادہ سینہ، گھنگھریالے بال اور دونوں شانوں کے درمیان مہرِ نبوت تھی۔ آپ کا پسینہ مبارک مشک سے زیادہ خوشبودار تھا۔",
+              "en": "The Prophet ﷺ was of medium height with broad shoulders and a radiant face brighter than the full moon. His speech was like strung pearls, his walk brisk as if descending a slope, his perspiration sweeter than musk, and between his shoulders was the Seal of Prophethood.",
+              "ar": "كان ﷺ ربعة من القوم، أزهر اللون، وجهه كالقمر ليلة البدر، واسع الصدر، بين كتفيه خاتم النبوة، وعرقه أطيب من المسك."
+            }
+          },
+          {
+            "title": {
+              "hi": "सहाबा और अबू तालिब के अशआर (तारीफ़ में)",
+              "ur": "صحابہ اور ابو طالب کے اشعار",
+              "en": "Poetry in Praise of the Prophet ﷺ",
+              "ar": "أشعار في مدحه ﷺ"
+            },
+            "text": {
+              "hi": "हज़रत सिद्दीक़-ए-अकबर जब आप ﷺ को देखते तो फ़रमाया करते थे:\nأَمِينٌ مُصْطَفَى بِالخَيْرِ يَدْعُو — كَضَوءِ البَدْرِ زَايَلَهُ الظَّلَامُ\n(आप ﷺ अमानतदार हैं, चुने हुए हैं, खैर की दावत देते हैं, जैसे चौदहवीं रात के चाँद की रोशनी से अंधेरे दूर हो जाते हैं।)\n\nआपके चाचा अबू तालिब ने आपकी शान में कहा:\nوَأَبْيَضُ يُسْتَسْقَى الغَمَامُ بِوَجْهِهِ — ثِمَالُ اليَتَامَى عِصْمَةٌ لِلْأَرَامِلِ\n(आप ﷺ खुशनुमा सफेद रंग वाले हैं, आपके चेहरे की बरकत से बादलों से पानी तलब किया जाता है, आप यतीमों के सहारे और बेवाओं की हिफ़ाज़त करने वाले हैं।)\nصَلّى اللّٰهُ عَلَيْهِ وَعَلٰى آلِهٖ وَأَزْوَاجِهٖ وَصَحْبِهٖ وَسَلّمَ",
+              "ur": "حضرت ابوبکر صدیق اور جناب ابو طالب نے آپ ﷺ کے حسن و جمال اور سخاوت کی تعریف میں بلیغ اشعار کہے۔",
+              "en": "Abu Bakr al-Siddiq and Abu Talib composed eloquent verses praising the radiant countenance, trustworthiness, and generosity of the Prophet ﷺ.",
+              "ar": "قال أبو بكر الصديق وأبو طالب أبياتاً بليغة في مدح وجهه الأنور وأمانته وكرمه ﷺ."
+            }
+          }
+        ]
+      },
+      {
+        "name": {
+          "hi": "फ़स्ल (8): नबी-ए-अकरम ﷺ की सिफ़ात-ए-मानविय्या (अख़लाक़ व आदत)",
+          "ur": "فصل (8): نبی اکرم ﷺ کی صفاتِ معنویہ (اخلاق و عادات)",
+          "en": "Chapter (8): Noble Character, Manners & Daily Habits",
+          "ar": "الفصل (٨): الصفات المعنوية والأخلاق النبوية ﷺ"
+        },
+        "topics": [
+          {
+            "title": {
+              "hi": "अख़लाक़-ए-क़ुरआनी, सख़ावत और हया",
+              "ur": "اخلاقِ قرآنی، سخاوت اور حیا",
+              "en": "Quranic Character, Generosity & Modesty",
+              "ar": "خلقه القرآن وجوده وحياؤه"
+            },
+            "text": {
+              "hi": "हज़रत आयशा रज़ियल्लाहु अन्हा की रिवायत:\nहज़रत आयशा रज़ि. से जब किसी ने नबी-ए-अकरम ﷺ के अख़लाक़ के बारे में पूछा, तो उन्होंने जवाब दिया: \"आप ﷺ के अख़लाक़ क़ुरआन थे, जिससे क़ुरआन नाराज़ होता, आप ﷺ भी उससे नाराज़ होते, और जिससे क़ुरआन राज़ी होता, आप ﷺ भी उससे राज़ी होते।\"\n\nसख़ावत और बहादुरी:\nआप ﷺ सबसे ज़्यादा दयालु और सख़ावत वाले थे, कभी किसी सवाल का जवाब 'ना' में नहीं दिया। रमज़ान में आपकी दरियादिली तेज़ हवा से भी ज़्यादा होती थी। अपने घर में रात तक दीनार या दिरहम बचा कर नहीं रखते थे। हज़रत अली रज़ि. फ़रमाते हैं कि जब लड़ाई सख़्त हो जाती थी तो हम आप ﷺ की आड़ में अपनी हिफ़ाज़त करते थे। आप कुँवारी लड़कियों से भी ज़्यादा हया करते थे।",
+              "ur": "حضرت عائشہ رضی اللہ عنہا فرماتی ہیں کہ آپ ﷺ کا اخلاق قرآن تھا۔ آپ سب سے زیادہ سخی، بہادر اور باحیا تھے۔",
+              "en": "Aisha (may Allah be pleased with her) said: 'His character was the Quran.' He was the most generous, courageous, and modest of all people, never saying 'no' to anyone who asked.",
+              "ar": "قالت عائشة رضي الله عنها: كان خلقه القرآن. وكان أجود الناس وأشجعهم وأشدهم حياءً ﷺ."
+            }
+          },
+          {
+            "title": {
+              "hi": "विनम्रता, रहमदिली और साथियों से बराबरी",
+              "ur": "عاجزی، رحمدلی اور صحابہ سے برابری",
+              "en": "Humility, Mercy & Equality with Companions",
+              "ar": "تواضعه ورحمته ومساواته بأصحابه"
+            },
+            "text": {
+              "hi": "विनम्रता और रहमदिली:\nअमीर हो या ग़रीब, गुलाम हो या आज़ाद, जो भी दावत देता आप कबूल फ़रमाते। प्यासी बिल्ली के सामने खुद पानी का बर्तन झुका देते। नमाज़ में बच्चे के रोने की आवाज़ सुन कर उसकी माँ की परेशानी के ख़याल से नमाज़ छोटी कर देते।\nफ़रमाते थे: \"मेरी तारीफ़ में हद से बढ़कर बातें मत करो जैसे ईसाइयों ने ईसा अलैहिस्सलाम के बारे में कीं, मुझे बस 'अल्लाह का बंदा और उसका रसूल' कहा करो।\"\n\nहज़रत अनस रज़ि. की गवाही और सफ़र का वाक़िया:\nहज़रत अनस रज़ि. फ़रमाते हैं कि मैंने 10 साल आपकी खिदमत की, आपने कभी मुझे 'उफ़' तक नहीं कहा। एक सफ़र में बकरी पकाने के वक्त सबने काम बाँट लिए तो आपने फ़रमाया: \"मैं लकड़ियाँ इकट्ठा करूँगा, मुझे यह पसंद नहीं कि मैं अपने साथियों से अलग और ऊँचा बन कर रहूँ।\" आप अपनी जूती खुद सिल लेते और कपड़ों में खुद पैबंद लगा लेते थे।",
+              "ur": "آپ ﷺ غلاموں کی دعوت قبول فرماتے، پیاسی بلی کو پانی پلاتے، سفر میں خود لکڑیاں چنتے اور اپنے کپڑے و جوتے خود مرمت فرما لیتے تھے۔",
+              "en": "He accepted invitations from slaves, tilted water bowls for thirsty cats, shortened prayers when a baby cried, gathered firewood alongside companions on journeys, and mended his own shoes and clothes.",
+              "ar": "كان يجيب دعوة العبد، ويصغي الإناء للهرة، ويخفف الصلاة لبكاء الصبي، ويجمع الحطب مع أصحابه في السفر، ويخصف نعله ويرقع ثوبه ﷺ."
+            }
+          },
+          {
+            "title": {
+              "hi": "खाने-पीने, लिबास, खुशबू और इबादत के आदाब",
+              "ur": "کھانے پینے، لباس، خوشبو اور عبادت کے آداب",
+              "en": "Etiquette of Eating, Clothing, Fragrance & Worship",
+              "ar": "آدابه في الطعام واللباس والطيب والعبادة"
+            },
+            "text": {
+              "hi": "खान-पान और लिबास:\nआपने कभी किसी खाने में नुक़्स नहीं निकाला। कई-कई महीने घर में चूल्हा नहीं जलता था, खजूर और पानी पर गुज़ारा होता। सिरका, ज़ैतून का तेल, शहद, दूध और खजूर पसंद फ़रमाते। पानी बैठकर तीन सांस में पीते। यमानी चादर, अमामा (पगड़ी) और चाँदी की अंगूठी (जिस पर 'मुहम्मद रसूलुल्लाह' नक़्श था) पहनते। अस्मद सुर्मा लगाते, मिस्वाक करते और खुशबू बहुत पसंद फ़रमाते।\n\nइबादत और सोने का अंदाज़:\nरात के आख़िरी हिस्से में तहज्जुद पढ़ते, नमाज़ में रोने से सीने से ऐसी आवाज़ आती जैसे हांडी उबल रही हो। सोमवार और गुरुवार को रोज़ा रखते। सोने से पहले दाहिनी हथेली गाल के नीचे रख कर \"अल्लाहुम्मा बिस्मिका अमूतु व अह्या\" पढ़ते।",
+              "ur": "آپ ﷺ نے کبھی کھانے میں عیب نہیں نکالا، تین سانس میں پانی پیتے، خوشبو اور مسواک پسند فرماتے، رات کو تہجد پڑھتے اور پیر و جمعرات کا روزہ رکھتے۔",
+              "en": "He never criticized food, drank water in three breaths, loved fragrance and miswak, prayed Tahajjud at night, and fasted on Mondays and Thursdays.",
+              "ar": "ما عاب طعاماً قط، وكان يشرب في ثلاثة أنفاس، ويحب الطيب والسواك، ويقوم الليل، ويصوم الاثنين والخميس ﷺ."
+            }
+          },
+          {
+            "title": {
+              "hi": "नबी-ए-अकरम ﷺ का पाकीज़ा मज़ाह (हँसी-मज़ाक)",
+              "ur": "نبی اکرم ﷺ کا پاکیزہ مزاح",
+              "en": "Pleasant & Truthful Humor of the Prophet ﷺ",
+              "ar": "مزاح النبي الأكرم ﷺ بالحق"
+            },
+            "text": {
+              "hi": "आप ﷺ मज़ाह (हँसी-मज़ाक) भी फ़रमाते थे, लेकिन सिर्फ़ सच्ची बात ही कहते थे:\n1. बच्चे अबू उमैर से प्यार से पूछा: \"ऐ अबू उमैर! वो लाल चिड़िया क्या कर रही है?\"\n2. एक औरत ने सवारी के लिए ऊँट माँगा तो फ़रमाया: \"मैं तुझे ऊँटनी का बच्चा दूँगा।\" जब वह हैरान हुई तो फ़रमाया: \"हर ऊँट तो ऊँटनी का ही बच्चा होता है ना!\"\n3. एक औरत से फ़रमाया: \"क्या तुम्हारा शौहर वही है जिसकी आँख में सफेदी है?\" (हर इंसान की आँख में सफेदी होती है)।\n4. एक बूढ़ी औरत से फ़रमाया: \"जन्नत में कोई बूढ़ी औरत नहीं जाएगी!\" — मतलब यह था कि जन्नत में सबको जवान बना दिया जाएगा।",
+              "ur": "آپ ﷺ مزاح بھی فرماتے مگر ہمیشہ سچ فرماتے، جیسے اونٹنی کا بچہ دینے، آنکھ میں سفیدی ہونے اور جنت میں بوڑھوں کے جوان ہو کر جانے کا لطیفہ۔",
+              "en": "The Prophet ﷺ joked pleasantly while speaking only the truth—such as promising a woman 'the child of a she-camel' (every camel is born of one) and telling an elderly woman no old woman enters Paradise (as all will be made young).",
+              "ar": "كان ﷺ يمزح ولا يقول إلا حقاً، كقوله للمرأة إنا حاملوك على ولد الناقة، وقوله للعجوز لا تدخل الجنة عجوز أي يدخلنها شابات."
+            }
+          }
+        ]
+      },
+      {
+        "name": {
+          "hi": "फ़स्ल (9): पैग़म्बर मुहम्मद ﷺ के मोजिज़ात (चमत्कार)",
+          "ur": "فصل (9): نبی اکرم ﷺ کے معجزات",
+          "en": "Chapter (9): Miracles (Mu'jizat) of the Prophet ﷺ",
+          "ar": "الفصل (٩): معجزات النبي محمد ﷺ"
+        },
+        "topics": [
+          {
+            "title": {
+              "hi": "सबसे बड़ा मोजिज़ा क़ुरआन, शक्क़ुल-क़मर और हिजरत के मोजिज़ात",
+              "ur": "معجزہ قرآن، شق القمر اور ہجرت کے معجزات",
+              "en": "The Quran, Splitting of the Moon & Miracles of Hijrah",
+              "ar": "معجزة القرآن وانشقاق القمر ومعجزات الهجرة"
+            },
+            "text": {
+              "hi": "1. क़ुरआन करीम: सबसे बड़ा और हमेशा रहने वाला मोजिज़ा क़ुरआन है, जिसकी एक सूरह जैसी भी कोई ला नहीं सका।\n2. शक्क़ुल-क़मर: क़ुरैश के मुतालबा करने पर आप ﷺ के इशारे से चाँद के दो टुकड़े हो गए।\n3. बैतुल मक़दिस का मुशाहिदा: मिअराज के बाद मक्का में बैठे-बैठे आपने बैतुल मक़दिस का पूरा नक्शा देख कर बयान कर दिया।\n4. हिजरत और ग़ार-ए-सौर: मुहासिरा करने वाले काफ़िरों पर \"शाहतिल वुजूह\" कह कर मिट्टी फेंकी और आप सुरक्षित निकल गए। ग़ार-ए-सौर के मुहाने पर मकड़ी ने जाला बुन दिया।",
+              "ur": "سب سے بڑا معجزہ قرآن مجید ہے، اس کے علاوہ شق القمر، بیت المقدس کا مشاہدہ اور غارِ ثور کے معجزات مشہور ہیں۔",
+              "en": "The greatest miracle is the Noble Quran, alongside the splitting of the moon (Shaqq al-Qamar), the vision of Bayt al-Maqdis, and the protective spider web at Cave Thawr.",
+              "ar": "أعظم معجزاته القرآن الكريم، ومنها انشقاق القمر، وكشف بيت المقدس له بمكة، وحمايته في غار ثور."
+            }
+          },
+          {
+            "title": {
+              "hi": "खाने और पानी में बरकत के मोजिज़ात (उंगलियों से चश्मे फूटना)",
+              "ur": "کھانے اور پانی میں برکت کے معجزات",
+              "en": "Miracles of Multiplication of Food & Water",
+              "ar": "معجزات تكثير الطعام والماء"
+            },
+            "text": {
+              "hi": "1. उंगलियों से पानी के सोते: हुदैबिया के दिन 1400 या 1500 सहाबा के लिए प्याले में हाथ रखा तो आपकी उंगलियों से पानी के चश्मे फूट निकले और सबने वुज़ू किया व पानी पिया।\n2. ग़ज़वा-ए-तबूक: सूखे चश्मे में अपना तीर गाड़ा तो हज़ारों लोगों के लिए पानी उबलने लगा।\n3. ग़ज़वा-ए-ख़ंदक़: सिर्फ एक साअ (लगभग 3 किलो) जौ से 1,000 लोगों ने पेट भर कर खाना खाया और खाना बच भी गया।\n4. हज़रत अबू हुरैरा की खजूरें और अहले-सुफ़्फ़ा का दूध: एक प्याला दूध से तमाम अहले-सुफ़्फ़ा सैराब हो गए।",
+              "ur": "حدیبیہ میں انگلیوں سے پانی کے چشمے جاری ہوئے، غزوہ خندق میں ایک صاع جو سے ہزار افراد نے کھانا کھایا اور اصحابِ صفہ ایک پیالہ دودھ سے سیر ہوئے۔",
+              "en": "At Hudaybiyyah, springs of water gushed from between his blessed fingers for 1,500 companions; at the Trench, one sa' of barley fed 1,000 people; and a single bowl of milk satisfied the People of Suffah.",
+              "ar": "نبع الماء من بين أصابعه الشريفة يوم الحديبية، وأشبع ألفاً من صاع شعير يوم الخندق، وأروى أهل الصفة من قدح لبن واحد ﷺ."
+            }
+          },
+          {
+            "title": {
+              "hi": "दरख़्तों, पत्थरों, जानवरों की गवाही और बीमारों की शिफ़ा",
+              "ur": "درختوں، پتھروں اور جانوروں کی گواہی و شفا",
+              "en": "Testimony of Trees & Animals and Healing the Sick",
+              "ar": "شهادة الشجر والحيوان وشفاء المرضى"
+            },
+            "text": {
+              "hi": "1. रोता हुआ खजूर का तना (उस्तुवाना-ए-हन्नाना): जिस तने से टेक लगा कर आप ख़ुतबा देते थे, मिम्बर बनने पर वह तना जुदाई में बच्चों की तरह रोया।\n2. पेड़ों और कंकड़ों की गवाही: आपके बुलाने पर पेड़ ज़मीन चीर कर आए और नबूवत की गवाही दी। हथेली में कंकड़ों ने तस्बीह पढ़ी।\n3. हिरन, भेड़िया और ऊँट: एक हिरन ने बच्चों को दूध पिलाने के लिए मोहलत माँगी और वादे के मुताबिक वापस लौटा। ज़हर मिले गोश्त ने खुद बताया कि मुझमें ज़हर है।\n4. शिफ़ा और दुआएँ: हज़रत क़तादा की निकली हुई आँख वापस रख दी तो दूसरी से बेहतर हो गई। हज़रत अली की आँखों की तकलीफ़ लार मुबारक से दूर हुई। हज़रत उक़ाशा की टूटी तलवार के बदले लकड़ी की शाख़ दी तो वह तलवार बन गई।",
+              "ur": "کھجور کا تنا آپ کی جدائی میں رویا، کنکریوں نے ہاتھ میں تسبیح پڑھی، زہر آلود گوشت نے کلام کیا اور حضرت قتادہ کی آنکھ اور حضرت علی کی آشوبِ چشم کو شفا ملی۔",
+              "en": "The date-palm trunk wept when separated from him, pebbles glorified Allah in his palm, poisoned meat spoke to warn him, Qatadah's injured eye was healed, and a wooden branch turned into a sword for Ukashah.",
+              "ar": "حنّ الجذع لفراقه، وسبّح الحصى في كفه، وكلمه الذراع المسموم، وردّ عين قتادة فأصبحت أحسن عينيه ﷺ."
+            }
+          }
+        ]
+      },
+      {
+        "name": {
+          "hi": "फ़स्ल (10): पैग़म्बर मुहम्मद ﷺ की पाक बीवियों (उम्महातुल मोमिनीन) का ज़िक्र",
+          "ur": "فصل (10): ازواجِ مطہرات (امہات المؤمنین) کا ذکر",
+          "en": "Chapter (10): Mothers of the Believers (Wives of the Prophet ﷺ)",
+          "ar": "الفصل (١٠): ذكر أزواج النبي ﷺ أمهات المؤمنين"
+        },
+        "topics": [
+          {
+            "title": {
+              "hi": "हज़रत ख़दीजा, हज़रत सऊदा और हज़रत आयशा रज़ियल्लाहु अन्हुन्ना",
+              "ur": "حضرت خدیجہ، حضرت سودہ اور حضرت عائشہ رضی اللہ عنہن",
+              "en": "Khadijah, Sawdah & Aisha (May Allah be pleased with them)",
+              "ar": "خديجة وسودة وعائشة رضي الله عنهن"
+            },
+            "text": {
+              "hi": "1. हज़रत ख़दीजा बिन्ते खुवैलिद रज़ियल्लाहु अन्हा: सबसे पहली पत्नी और सबसे पहले ईमान लाने वाली। उनकी ज़िंदगी में आपने कोई दूसरा निकाह नहीं किया। आप फ़रमाते थे: \"ख़दीजा मुझ पर उस वक़्त ईमान लाईं जब सब झुठला रहे थे, और अल्लाह ने मुझे उन्हीं से औलाद अता फ़रमाई।\"\n2. हज़रत सऊदा बिन्ते ज़म'आ रज़ियल्लाहु अन्हा: हज़रत ख़दीजा की वफ़ात के बाद मक्का में निकाह हुआ। बड़ी उम्र होने पर उन्होंने अपनी बारी हज़रत आयशा को दे दी।\n3. हज़रत आयशा बिन्ते अबू बक्र रज़ियल्लाहु अन्हा: आपने उनके अलावा किसी कुँवारी से निकाह नहीं किया। उनकी कुनियत 'उम्मे अब्दुल्लाह' थी। 58 हिजरी में वफ़ात पाई और जन्नतुल बक़ी में दफ़न हुईं।",
+              "ur": "حضرت خدیجہ آپ ﷺ کی پہلی زوجہ تھیں جن سے اولاد ہوئی، ان کے بعد حضرت سودہ اور حضرت عائشہ صدیقہ رضی اللہ عنہن سے نکاح ہوا۔",
+              "en": "Khadijah bint Khuwaylid was his first wife and mother of his children; after her passing he married Sawdah bint Zam'ah and Aisha bint Abi Bakr (may Allah be pleased with them).",
+              "ar": "أول أزواجه خديجة بنت خويلد رضي الله عنها، ثم تزوج سودة بنت زمعة وعائشة بنت أبي بكر رضي الله عنهن."
+            }
+          },
+          {
+            "title": {
+              "hi": "हज़रत हफ़्सा, उम्मे हबीबा, उम्मे सलमा और ज़ैनब बिन्त जहश रज़ि.",
+              "ur": "حضرت حفصہ، ام حبیبہ، ام سلمہ اور زینب بنت جحش رضی اللہ عنہن",
+              "en": "Hafsah, Umm Habibah, Umm Salamah & Zaynab bint Jahsh",
+              "ar": "حفصة وأم حبيبة وأم سلمة وزينب بنت جحش رضي الله عنهن"
+            },
+            "text": {
+              "hi": "4. हज़रत हफ़्सा बिन्त उमर रज़ियल्लाहु अन्हा: हज़रत उमर फ़ारूक़ की बेटी, बहुत रोज़े रखने और नमाज़ पढ़ने वाली थीं।\n5. हज़रत उम्मे हबीबा (रमलाह बिन्त अबू सुफ़ियान) रज़ियल्लाहु अन्हा: हबशा में हिजरत के दौरान बादशाह नजाशी ने आप ﷺ की तरफ़ से निकाह पढ़ाया और 400 अशरफ़ी महर अदा किया।\n6. हज़रत उम्मे सलमा (हिंद बिन्त अबू उमय्या) रज़ियल्लाहु अन्हा: 62 हिजरी में वफ़ात पाई और जन्नतुल बक़ी में दफ़न हुईं।\n7. हज़रत ज़ैनब बिन्त जहश रज़ियल्लाहु अन्हा: आपकी फूफी की बेटी थीं। हज़रत ज़ैद बिन हारिसा के तलाक़ के बाद अल्लाह तआला ने सातों आसमानों के ऊपर से आपका निकाह नबी ﷺ से करवाया। 20 हिजरी में सबसे पहले इन्हीं की वफ़ात हुई।",
+              "ur": "حضرت حفصہ بنت عمر، حضرت ام حبیبہ (جن کا نکاح نجاشی نے پڑھایا)، حضرت ام سلمہ اور حضرت زینب بنت جحش رضی اللہ عنہن ازواجِ مطہرات میں شامل ہیں۔",
+              "en": "Hafsah bint Umar, Umm Habibah (married via Negus in Abyssinia), Umm Salamah, and Zaynab bint Jahsh (whose marriage was decreed from above the heavens) were among the Mothers of the Believers.",
+              "ar": "ومن أمهات المؤمنين: حفصة بنت عمر، وأم حبيبة بنت أبي سفيان، وأم سلمة، وزينب بنت جحش التي زوجها الله من فوق سبع سماوات رضي الله عنهن."
+            }
+          },
+          {
+            "title": {
+              "hi": "हज़रत जुवैरिया, सफ़िया, मैमूना, ज़ैनब बिन्त ख़ुज़ैमा व अन्य निकाह",
+              "ur": "حضرت جویریہ، صفیہ، میمونہ، زینب بنت خزیمہ اور دیگر نکاح",
+              "en": "Juwayriyah, Safiyyah, Maymunah & Zaynab bint Khuzaymah",
+              "ar": "جويرية وصفية وميمونة وزينب بنت خزيمة رضي الله عنهن"
+            },
+            "text": {
+              "hi": "8. हज़रत जुवैरिया बिन्त हारिस रज़ियल्लाहु अन्हा: बनी मुस्तलिक़ से थीं, जिनकी वजह से पूरे क़बीले के क़ैदी आज़ाद कर दिए गए।\n9. हज़रत सफ़िया बिन्त हुय्य रज़ियल्लाहु अन्हा: हज़रत हारून अलैहिस्सलाम की नस्ल से थीं, ख़ैबर के बाद आज़ादी को महर बना कर निकाह हुआ।\n10. हज़रत मैमूना बिन्त हारिस रज़ियल्लाहु अन्हा: आख़िरी पत्नी जिनसे 'सर्फ़' मक़ाम पर निकाह हुआ और वहीं वफ़ात पाई।\n11. हज़रत ज़ैनब बिन्त ख़ुज़ैमा रज़ियल्लाहु अन्हा: गरीबों को खाना खिलाने की वजह से 'उम्मुल-मसाकीन' कहलाती थीं; निकाह के 2-3 महीने बाद वफ़ात हो गई।\nनोट: आपकी तमाम बीवियों का महर 500 दिरहम था। तमाम निकाह समाजी भलाई, विधवाओं को सहारा देने और क़बीलों को जोड़ने की हिकमत के तहत हुए।",
+              "ur": "حضرت جویریہ، حضرت صفیہ، حضرت میمونہ اور حضرت زینب بنت خزیمہ (ام المساکین) رضی اللہ عنہن بھی ازواجِ مطہرات میں شامل ہیں، اور عام طور پر مہر 500 درہم تھا۔",
+              "en": "Juwayriyah bint al-Harith, Safiyyah bint Huyayy, Maymunah bint al-Harith, and Zaynab bint Khuzaymah (Umm al-Masakin) were also Mothers of the Believers; the standard dower was 500 dirhams.",
+              "ar": "وكذلك جويرية بنت الحارث، وصفية بنت حيي، وميمونة بنت الحارث، وزينب بنت خزيمة (أم المساكين) رضي الله عنهن."
+            }
+          }
+        ]
+      },
+      {
+        "name": {
+          "hi": "फ़स्ल (11): नबी-ए-अकरम ﷺ की मुबारक औलाद",
+          "ur": "فصل (11): نبی اکرم ﷺ کی اولادِ مبارکہ",
+          "en": "Chapter (11): Noble Children of the Prophet ﷺ",
+          "ar": "الفصل (١١): أولاد النبي الأكرم ﷺ"
+        },
+        "topics": [
+          {
+            "title": {
+              "hi": "साहबज़ादे और साहबज़ादियाँ (बेटे और बेटियाँ)",
+              "ur": "صاحبزادگان اور صاحبزادیاں",
+              "en": "Sons and Daughters of the Prophet ﷺ",
+              "ar": "أبناء النبي ﷺ وبناته"
+            },
+            "text": {
+              "hi": "नबी-ए-अकरम ﷺ के बेटे और बेटियाँ:\nनबी-ए-अकरम ﷺ की तमाम औलाद हज़रत ख़दीजा रज़ियल्लाहु अन्हा से मक्का मुकर्रमा में पैदा हुई, सिवाय हज़रत इब्राहीम के जो मदीना तैयबा में हज़रत मारिया क़िब्तिया रज़ि. से पैदा हुए।\n\nबेटे (साहबज़ादे):\n1. हज़रत क़ासिम रज़ि. (जिनकी वजह से आपकी कुनियत 'अबुल क़ासिम' हुई)\n2. हज़रत अब्दुल्लाह रज़ि. (जिन्हें 'तय्यब' और 'ताहिर' भी कहा जाता था)\n3. हज़रत इब्राहीम रज़ि. (मदीना में पैदा हुए और बचपन में ही वफ़ात पाई)\nसभी बेटे बचपन ही में दुनिया से रुख़्सत हो गए।\n\nबेटियाँ (साहबज़ादियाँ):\n1. हज़रत ज़ैनब रज़ियल्लाहु अन्हा\n2. हज़रत रुक़य्या रज़ियल्लाहु अन्हा\n3. हज़रत उम्मे कुलसूम रज़ियल्लाहु अन्हा\n4. हज़रत फ़ातिमा ज़हरा रज़ियल्लाहु अन्हा\nतमाम बेटियों ने इस्लाम का ज़माना पाया, ईमान लाईं और मदीना की तरफ़ हिजरत की। आप ﷺ की तमाम औलाद आपसे पहले ही गुज़र गई, सिर्फ़ हज़रत फ़ातिमा रज़ियल्लाहु अन्हा की वफ़ात आपसे 6 महीने बाद हुई।",
+              "ur": "آپ ﷺ کے تین صاحبزادے (قاسم، عبداللہ، ابراہیم) اور چار صاحبزادیاں (زینب، رقیہ، ام کلثوم، فاطمہ رضی اللہ عنہن) تھیں۔ حضرت فاطمہ کے سوا تمام اولاد کا انتقال آپ ﷺ کی حیاتِ مبارکہ میں ہوا۔",
+              "en": "The Prophet ﷺ had three sons (Qasim, Abdullah, and Ibrahim) and four daughters (Zaynab, Ruqayyah, Umm Kulthum, and Fatimah). All passed away during his lifetime except Fatimah (may Allah be pleased with her), who passed away six months after him.",
+              "ar": "رزق النبي ﷺ ثلاثة من البنين (القاسم، وعبد الله، وإبراهيم) وأربع بنات (زينب، ورقية، وأم كلثوم، وفاطمة رضي الله عنهن)، وتوفوا جميعاً في حياته إلا فاطمة فبعده بستة أشهر."
+            }
+          }
+        ]
+      }
+    ]
+  }
 ];
-// =========================================================================
 
-let lang = 'hi'; // Shuruat mein Hindi khulegi
+for (let ch = 12; ch <= 24; ch++) {
+    defaultBooks[0].faslein.push({
+        name: {
+            hi: `फ़स्ल (${ch}): (फ़स्ल ${ch} का उनवान यहाँ जोड़ें)`,
+            ur: `فصل (${ch}): (فصل ${ch} کا عنوان یہاں شامل کریں)`,
+            en: `Chapter (${ch}): (Add Chapter ${ch} Title Here)`,
+            ar: `الفصل (${ch}): (أضف عنوان الفصل ${ch} هنا)`
+        },
+        topics: [{
+            title: {
+                hi: `फ़स्ल ${ch} — नया मौज़ू जोड़ें (Converter से)`,
+                ur: `فصل ${ch} — نیا موضوع شامل کریں`,
+                en: `Chapter ${ch} — Add Topic via Converter`,
+                ar: `الفصل ${ch} — أضف موضوعاً`
+            },
+            text: {
+                hi: `फ़स्ल (${ch}) का मज़मून जोड़ने के लिए ऊपर '🛠️ + Kitab / Fasl Converter' बटन पर क्लिक करें, अपनी फ़स्ल चुनें और हिंदी टेक्स्ट पेस्ट कर दें।`,
+                ur: `فصل (${ch}) کا مضمون شامل کرنے کے لیے اوپر 'Book & Fasl Converter' بٹن پر کلک کریں۔`,
+                en: `Click the 'Book & Fasl Converter' button above to paste and publish Chapter ${ch}.`,
+                ar: `انقر على زر المحول في الأعلى لإضافة محتوى الفصل ${ch}.`
+            }
+        }]
+    });
+}
+
+let books = JSON.parse(localStorage.getItem('islamic_library_books_v1')) || defaultBooks;
+let lang = 'hi';
+let fontSize = 1.12;
 let st = { v: 'home', b: null, f: null, t: null };
+let convMode = 'addTopic';
 
-function setLang(l) {
+function saveBooksToStorage() {
+    localStorage.setItem('islamic_library_books_v1', JSON.stringify(books));
+}
+
+function setLang(l, btnEl) {
     lang = l;
     document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
-    event.target.classList.add('active');
+    if (btnEl) btnEl.classList.add('active');
     render();
+}
+
+function changeFont(delta) {
+    fontSize = Math.max(0.9, Math.min(1.7, +(fontSize + delta).toFixed(2)));
+    const bodyEl = document.querySelector('.reader-body');
+    if (bodyEl) bodyEl.style.fontSize = fontSize + 'rem';
 }
 
 function getRtlClass() {
@@ -180,50 +898,380 @@ function render() {
     const ui = uiText[lang];
     const isRtl = (lang === 'ur' || lang === 'ar');
     const rtlClass = getRtlClass();
-    
+
     document.getElementById('site-title').innerText = ui.title;
     document.getElementById('site-sub').innerText = ui.sub;
     document.getElementById('search').placeholder = ui.search;
 
-    const app = document.getElementById('app'), nav = document.getElementById('nav');
-    const q = document.getElementById('search').value.toLowerCase();
-    
-    nav.className = `nav ${rtlClass}`;
+    const app = document.getElementById('app');
+    const nav = document.getElementById('nav');
+    const q = document.getElementById('search').value.toLowerCase().trim();
+
+    nav.className = `breadcrumb ${rtlClass}`;
     let n = `<span onclick="go('home')">${ui.home}</span>`;
-    if (st.b !== null) n += ` &rsaquo; <span onclick="go('opt', ${st.b})">${books[st.b].title[lang]}</span>`;
-    if (st.f !== null) n += ` &rsaquo; <span onclick="go('fasl', ${st.b})">${ui.faslHead}</span> &rsaquo; <span onclick="go('top', ${st.b}, ${st.f})">${books[st.b].faslein[st.f].name[lang]}</span>`;
+    if (st.v === 'converter') {
+        n += ` &rsaquo; <span>🛠️ Book & Fasl Converter</span>`;
+    } else {
+        if (st.b !== null && books[st.b]) n += ` &rsaquo; <span onclick="go('opt', ${st.b})">${books[st.b].title[lang]}</span>`;
+        if (st.f !== null && books[st.b]) n += ` &rsaquo; <span onclick="go('fasl', ${st.b})">${ui.faslHead}</span> &rsaquo; <span onclick="go('top', ${st.b}, ${st.f})">${books[st.b].faslein[st.f].name[lang]}</span>`;
+    }
     nav.innerHTML = n;
 
     if (st.v === 'home') {
-        app.innerHTML = `<div class="grid">` + books.map((b, i) => {
-            const match = b.title.hi.toLowerCase().includes(q) || b.title.ur.toLowerCase().includes(q) || b.title.en.toLowerCase().includes(q) || b.title.ar.toLowerCase().includes(q);
-            return match ? `<div class="card ${rtlClass}" onclick="go('opt', ${i})"><h3>${b.title[lang]}</h3><p><b>${ui.author}:</b> ${b.author[lang]}</p><p>${b.desc[lang]}</p><small style="color:var(--s);font-weight:600">${ui.open}</small></div>` : '';
-        }).join('') + `</div>`;
-    } 
+        const cards = books.map((b, i) => {
+            const match = !q ||
+                b.title.hi.toLowerCase().includes(q) ||
+                b.title.ur.toLowerCase().includes(q) ||
+                b.title.en.toLowerCase().includes(q) ||
+                b.title.ar.toLowerCase().includes(q);
+            if (!match) return '';
+            return `
+                <div class="book-card ${rtlClass}" onclick="go('opt', ${i})">
+                    <div>
+                        <span class="badge">📚 ${b.faslein.length} ${ui.fasleinCount}</span>
+                        <h3>${b.title[lang]}</h3>
+                        <p><b>${ui.author}:</b> ${b.author[lang]}</p>
+                        <p>${b.desc[lang]}</p>
+                    </div>
+                    <strong style="color:var(--primary); font-size:0.92rem;">${ui.open}</strong>
+                </div>
+            `;
+        }).join('');
+        app.innerHTML = `<div class="grid">${cards}</div>`;
+    }
     else if (st.v === 'opt') {
         const b = books[st.b];
-        app.innerHTML = `<div class="box ${rtlClass}" style="text-align:center"><h2>${b.title[lang]}</h2><p><b>${ui.author}:</b> ${b.author[lang]}</p><p>${b.desc[lang]}</p>
-        <div class="btns"><button class="btn read" onclick="go('fasl', ${st.b})">${ui.readBtn}</button><a class="btn dl" href="${b.pdf}" target="_blank" download>${ui.dlBtn}</a></div></div>`;
-    } 
+        app.innerHTML = `
+            <div class="option-box ${rtlClass}">
+                <span class="badge">📚 ${b.faslein.length} ${ui.fasleinCount}</span>
+                <h2>${b.title[lang]}</h2>
+                <p><b>${ui.author}:</b> ${b.author[lang]}</p>
+                <p style="max-width:650px; margin:12px auto; color:var(--muted);">${b.desc[lang]}</p>
+                <div class="action-btns">
+                    <button class="btn btn-read" onclick="go('fasl', ${st.b})">${ui.readBtn}</button>
+                    <a class="btn btn-dl" href="${b.pdf}" target="_blank" download>${ui.dlBtn}</a>
+                </div>
+            </div>
+        `;
+    }
     else if (st.v === 'fasl') {
         const b = books[st.b];
-        app.innerHTML = `<h2 class="${rtlClass}" style="color:var(--p)">${b.title[lang]} — ${ui.faslHead}</h2>` + b.faslein.map((f, i) => 
-            `<div class="row ${isRtl ? 'rtl-row ' + rtlClass : ''}" onclick="go('top', ${st.b}, ${i})"><span>${f.name[lang]}</span><span>${isRtl ? '‹' : '›'}</span></div>`
-        ).join('');
-    } 
+        const rows = b.faslein.map((f, i) => {
+            if (q && !f.name[lang].toLowerCase().includes(q) && !f.name.hi.toLowerCase().includes(q)) return '';
+            return `
+                <div class="list-row ${isRtl ? 'rtl-row ' + rtlClass : ''}" onclick="go('top', ${st.b}, ${i})">
+                    <span>${f.name[lang]}</span>
+                    <span class="topic-count">${f.topics.length} ${ui.topicsLabel} ${isRtl ? '‹' : '›'}</span>
+                </div>
+            `;
+        }).join('');
+        app.innerHTML = `<h2 class="section-head ${rtlClass}">${b.title[lang]} — ${ui.faslHead}</h2>${rows}`;
+    }
     else if (st.v === 'top') {
         const f = books[st.b].faslein[st.f];
-        app.innerHTML = `<h2 class="${rtlClass}" style="color:var(--p)">${f.name[lang]} — ${ui.topicHead}</h2>` + f.topics.map((t, i) => 
-            `<div class="row ${isRtl ? 'rtl-row ' + rtlClass : ''}" onclick="go('read', ${st.b}, ${st.f}, ${i})"><span>${t.title[lang]}</span><span>${ui.readTopic}</span></div>`
-        ).join('');
-    } 
+        const rows = f.topics.map((t, i) => `
+            <div class="list-row ${isRtl ? 'rtl-row ' + rtlClass : ''}" onclick="go('read', ${st.b}, ${st.f}, ${i})">
+                <span>${t.title[lang]}</span>
+                <span class="topic-count">${ui.readTopic}</span>
+            </div>
+        `).join('');
+        app.innerHTML = `<h2 class="section-head ${rtlClass}">${f.name[lang]} — ${ui.topicHead}</h2>${rows}`;
+    }
     else if (st.v === 'read') {
-        const t = books[st.b].faslein[st.f].topics[st.t];
-        app.innerHTML = `<div class="box ${rtlClass}"><h2>${t.title[lang]}</h2><div>${t.text[lang].replace(/\n/g, '<br>')}</div></div>`;
+        const f = books[st.b].faslein[st.f];
+        const t = f.topics[st.t];
+        const hasPrev = st.t > 0;
+        const hasNext = st.t < f.topics.length - 1;
+        app.innerHTML = `
+            <div class="reader-card ${rtlClass}">
+                <div class="reader-toolbar">
+                    <span class="badge">${f.name[lang]}</span>
+                    <div class="font-controls">
+                        <button onclick="changeFont(-0.1)">A-</button>
+                        <button onclick="changeFont(0.1)">A+</button>
+                    </div>
+                </div>
+                <h2>${t.title[lang]}</h2>
+                <div class="reader-body" style="font-size:${fontSize}rem;">${t.text[lang].replace(/\n/g, '<br>')}</div>
+                <div class="reader-nav">
+                    ${hasPrev ? `<button class="btn btn-dl" onclick="go('read', ${st.b}, ${st.f}, ${st.t - 1})">${ui.prev}</button>` : '<div></div>'}
+                    ${hasNext ? `<button class="btn btn-read" onclick="go('read', ${st.b}, ${st.f}, ${st.t + 1})">${ui.next}</button>` : '<div></div>'}
+                </div>
+            </div>
+        `;
+    }
+    else if (st.v === 'converter') {
+        renderConverter(app);
     }
 }
 
-function go(v, b = null, f = null, t = null) { st = { v, b, f, t }; render(); window.scrollTo(0,0); }
+function renderConverter(app) {
+    const bookOptions = books.map((b, i) => `<option value="${i}">${b.title.hi}</option>`).join('');
+    const selBookIdx = document.getElementById('conv-book-select') ? document.getElementById('conv-book-select').value : 0;
+    const faslOptions = books[selBookIdx] ? books[selBookIdx].faslein.map((f, i) => `<option value="${i}">${f.name.hi}</option>`).join('') : '';
+
+    app.innerHTML = `
+        <div class="converter-panel">
+            <h2>🛠️ Kitab aur Fasl Converter (Bina Coding ke Edit Karein)</h2>
+            <div class="alert-box">
+                <b>Yeh kaise kaam karta hai?</b> Yahan aap nayi Kitab, nayi Fasl ya naya Mauzu jod sakte hain. Jodne ke baad niche <b>"Download Updated index.html"</b> dabayein aur us file ko GitHub par upload kar dein — aapki website hamesha ke liye update ho jayegi!
+            </div>
+
+            <div class="conv-tabs">
+                <button class="conv-tab ${convMode==='addTopic'?'active':''}" onclick="switchConv('addTopic')">1. Fasl mein Mauzu Jodein</button>
+                <button class="conv-tab ${convMode==='addFasl'?'active':''}" onclick="switchConv('addFasl')">2. Kitab mein Nayi Fasl Jodein</button>
+                <button class="conv-tab ${convMode==='addBook'?'active':''}" onclick="switchConv('addBook')">3. Bilkul Nayi Kitab Jodein</button>
+                <button class="conv-tab ${convMode==='bulkPaste'?'active':''}" onclick="switchConv('bulkPaste')">4. Poori File Auto-Convert Karein</button>
+            </div>
+
+            <div id="conv-form-area"></div>
+
+            <hr style="margin:25px 0; border:0; border-top:1px solid var(--border);">
+            <div style="display:flex; gap:12px; flex-wrap:wrap; align-items:center;">
+                <button class="btn btn-read" onclick="downloadUpdatedHTML()">⬇️ Download Updated index.html (GitHub ke liye)</button>
+                <button class="btn btn-dl" onclick="resetLibrary()">🔄 Reset Default</button>
+            </div>
+        </div>
+    `;
+
+    const area = document.getElementById('conv-form-area');
+
+    if (convMode === 'addTopic') {
+        area.innerHTML = `
+            <div class="form-group">
+                <label>Kitab Chunein:</label>
+                <select id="conv-book-select" onchange="updateFaslDropdown()">${bookOptions}</select>
+            </div>
+            <div class="form-group">
+                <label>Fasl Chunein:</label>
+                <select id="conv-fasl-select">${faslOptions}</select>
+            </div>
+            <div class="form-group">
+                <label>Mauzu ka Unwan (Topic Title - Hindi):</label>
+                <input type="text" id="t-title" placeholder="Jaise: नबी ﷺ की विलादत की तारीख">
+            </div>
+            <div class="form-group">
+                <label>Poora Mazmoon (Hindi Text Paste Karein):</label>
+                <textarea id="t-text" placeholder="Apni kitab ka text yahan paste karein..."></textarea>
+            </div>
+            <button class="btn btn-read" onclick="saveNewTopic()">✅ Website mein Add Karein</button>
+        `;
+    } else if (convMode === 'addFasl') {
+        area.innerHTML = `
+            <div class="form-group">
+                <label>Kitab Chunein:</label>
+                <select id="conv-book-select">${bookOptions}</select>
+            </div>
+            <div class="form-group">
+                <label>Nayi Fasl ka Naam (Jaise: फ़स्ल (12): ग़ज़वा-ए-बद्र):</label>
+                <input type="text" id="f-name" placeholder="फ़स्ल (12): ...">
+            </div>
+            <div class="form-group">
+                <label>Pehle Mauzu ka Unwan:</label>
+                <input type="text" id="f-topic-title" placeholder="मौज़ू 1: ...">
+            </div>
+            <div class="form-group">
+                <label>Mazmoon (Hindi Text):</label>
+                <textarea id="f-topic-text" placeholder="Text yahan paste karein..."></textarea>
+            </div>
+            <button class="btn btn-read" onclick="saveNewFasl()">✅ Nayi Fasl Add Karein</button>
+        `;
+    } else if (convMode === 'addBook') {
+        area.innerHTML = `
+            <div class="form-group">
+                <label>Nayi Kitab ka Naam (Hindi):</label>
+                <input type="text" id="b-title" placeholder="Jaise: रियाज़-उस-सालिहीन">
+            </div>
+            <div class="form-group">
+                <label>Musannif (Author ka Naam):</label>
+                <input type="text" id="b-author" placeholder="Jaise: इमाम नववी रह.">
+            </div>
+            <div class="form-group">
+                <label>Kitab ka Mukhtasar Ta'aruf (Description):</label>
+                <input type="text" id="b-desc" placeholder="Kitab ke bare mein 1 line likhein...">
+            </div>
+            <div class="form-group">
+                <label>PDF Download Link (Agar GitHub par PDF upload ki hai to uska naam likhein, jaise: riyaz.pdf):</label>
+                <input type="text" id="b-pdf" value="#">
+            </div>
+            <div class="form-group">
+                <label>Pehli Fasl ka Naam:</label>
+                <input type="text" id="b-f1" value="फ़स्ल (1): इख़लास और नियत का बयान">
+            </div>
+            <div class="form-group">
+                <label>Pehle Mauzu ka Unwan:</label>
+                <input type="text" id="b-t1" value="मौज़ू 1: आमाल का दारोमदार नियतों पर है">
+            </div>
+            <div class="form-group">
+                <label>Mazmoon (Hindi Text):</label>
+                <textarea id="b-text" placeholder="Kitab ka pehla mazmoon paste karein..."></textarea>
+            </div>
+            <button class="btn btn-read" onclick="saveNewBook()">✅ Nayi Kitab Add Karein</button>
+        `;
+    } else if (convMode === 'bulkPaste') {
+        area.innerHTML = `
+            <div class="form-group">
+                <label>Kitab Chunein jismein Fasl Replace/Update karni hai:</label>
+                <select id="conv-book-select">${bookOptions}</select>
+            </div>
+            <div class="form-group">
+                <label>Kaun si Fasl Update karni hai?</label>
+                <select id="conv-fasl-select">${faslOptions}</select>
+            </div>
+            <div class="form-group">
+                <label>Poori Fasl ka Raw Text Paste Karein (Har heading apne aap alag mauzu ban jayegi):</label>
+                <textarea id="bulk-text" placeholder="Apni Word/PDF file ka poora text copy karke yahan paste kar dein..."></textarea>
+            </div>
+            <button class="btn btn-read" onclick="processBulkText()">⚡ Auto-Convert & Fasl Mein Save Karein</button>
+        `;
+    }
+}
+
+function switchConv(mode) { convMode = mode; render(); }
+
+function updateFaslDropdown() {
+    const bIdx = document.getElementById('conv-book-select').value;
+    const fSel = document.getElementById('conv-fasl-select');
+    if (fSel && books[bIdx]) {
+        fSel.innerHTML = books[bIdx].faslein.map((f, i) => `<option value="${i}">${f.name.hi}</option>`).join('');
+    }
+}
+
+function saveNewTopic() {
+    const bIdx = document.getElementById('conv-book-select').value;
+    const fIdx = document.getElementById('conv-fasl-select').value;
+    const title = document.getElementById('t-title').value.trim();
+    const text = document.getElementById('t-text').value.trim();
+    if (!title || !text) return alert("Kripya Mauzu ka naam aur mazmoon dono likhein.");
+
+    books[bIdx].faslein[fIdx].topics.push({
+        title: { hi: title, ur: title, en: title, ar: title },
+        text: { hi: text, ur: text, en: text, ar: text }
+    });
+    saveBooksToStorage();
+    alert("Mauzu kamyabi se add ho gaya! Ab aap ise website par padh sakte hain.");
+    go('top', parseInt(bIdx), parseInt(fIdx));
+}
+
+function saveNewFasl() {
+    const bIdx = document.getElementById('conv-book-select').value;
+    const fName = document.getElementById('f-name').value.trim();
+    const tTitle = document.getElementById('f-topic-title').value.trim();
+    const tText = document.getElementById('f-topic-text').value.trim();
+    if (!fName || !tTitle || !tText) return alert("Kripya saari maloomat bharein.");
+
+    books[bIdx].faslein.push({
+        name: { hi: fName, ur: fName, en: fName, ar: fName },
+        topics: [{
+            title: { hi: tTitle, ur: tTitle, en: tTitle, ar: tTitle },
+            text: { hi: tText, ur: tText, en: tText, ar: tText }
+        }]
+    });
+    saveBooksToStorage();
+    alert("Nayi Fasl add ho gayi!");
+    go('fasl', parseInt(bIdx));
+}
+
+function saveNewBook() {
+    const title = document.getElementById('b-title').value.trim();
+    const author = document.getElementById('b-author').value.trim() || "इस्लामी कुतुब ख़ाना";
+    const desc = document.getElementById('b-desc').value.trim() || "फ़स्ल-दर-फ़स्ल इस्लामी किताब";
+    const pdf = document.getElementById('b-pdf').value.trim() || "#";
+    const f1 = document.getElementById('b-f1').value.trim();
+    const t1 = document.getElementById('b-t1').value.trim();
+    const text = document.getElementById('b-text').value.trim();
+    if (!title || !text) return alert("Kripya Kitab ka naam aur pehla mazmoon likhein.");
+
+    books.push({
+        id: "book-" + Date.now(),
+        title: { hi: title, ur: title, en: title, ar: title },
+        author: { hi: author, ur: author, en: author, ar: author },
+        desc: { hi: desc, ur: desc, en: desc, ar: desc },
+        pdf: pdf,
+        faslein: [{
+            name: { hi: f1, ur: f1, en: f1, ar: f1 },
+            topics: [{
+                title: { hi: t1, ur: t1, en: t1, ar: t1 },
+                text: { hi: text, ur: text, en: text, ar: text }
+            }]
+        }]
+    });
+    saveBooksToStorage();
+    alert("Nayi Kitab website mein add ho gayi!");
+    go('home');
+}
+
+function processBulkText() {
+    const bIdx = document.getElementById('conv-book-select').value;
+    const fIdx = document.getElementById('conv-fasl-select').value;
+    const raw = document.getElementById('bulk-text').value.trim();
+    if (!raw) return alert("Text paste karein.");
+
+    const lines = raw.split('\n').map(l => l.trim()).filter(Boolean);
+    const faslTitle = lines[0].length < 90 ? lines[0] : books[bIdx].faslein[fIdx].name.hi;
+    const bodyLines = lines[0].length < 90 ? lines.slice(1) : lines;
+
+    let topics = [];
+    let curTitle = "मौज़ू 1: तफ़सील";
+    let curBuf = [];
+
+    bodyLines.forEach((line) => {
+        if (line.endsWith(':') && line.length < 85 && curBuf.length > 0) {
+            topics.push({
+                title: { hi: curTitle, ur: curTitle, en: curTitle, ar: curTitle },
+                text: { hi: curBuf.join('\n'), ur: curBuf.join('\n'), en: curBuf.join('\n'), ar: curBuf.join('\n') }
+            });
+            curTitle = line.replace(/:$/, '');
+            curBuf = [];
+        } else if (line.endsWith(':') && line.length < 85 && curBuf.length === 0) {
+            curTitle = line.replace(/:$/, '');
+        } else {
+            curBuf.push(line);
+        }
+    });
+    if (curBuf.length > 0) {
+        topics.push({
+            title: { hi: curTitle, ur: curTitle, en: curTitle, ar: curTitle },
+            text: { hi: curBuf.join('\n'), ur: curBuf.join('\n'), en: curBuf.join('\n'), ar: curBuf.join('\n') }
+        });
+    }
+
+    books[bIdx].faslein[fIdx] = {
+        name: { hi: faslTitle, ur: faslTitle, en: faslTitle, ar: faslTitle },
+        topics: topics
+    };
+    saveBooksToStorage();
+    alert("Poori Fasl auto-convert hokar save ho gayi!");
+    go('top', parseInt(bIdx), parseInt(fIdx));
+}
+
+function downloadUpdatedHTML() {
+    const currentHTML = document.documentElement.outerHTML;
+    const updatedBooksString = JSON.stringify(books, null, 2);
+    const finalHTML = "<!DOCTYPE html>\n" + currentHTML.replace(
+        /const defaultBooks = [\s\S]*?;\n\nfor \(let ch = 12/,
+        `const defaultBooks = ${updatedBooksString};\n\nfor (let ch = 12`
+    );
+    const blob = new Blob([finalHTML], { type: 'text/html;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'index.html';
+    a.click();
+}
+
+function resetLibrary() {
+    if (confirm("Kya aap local browser changes reset karna chahte hain?")) {
+        localStorage.removeItem('islamic_library_books_v1');
+        location.reload();
+    }
+}
+
+function go(v, b = null, f = null, t = null) {
+    st = { v, b, f, t };
+    render();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
 render();
 </script>
 </body>
